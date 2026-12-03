@@ -62,6 +62,11 @@ struct CalendarView: View {
                     }
                 }
             }
+            
+            // the word I learned that day (saved in DayEntry when the photo was saved)
+            if let entry = document.model.findEntry(date: selectedDate) {
+                Text(entry.word).font(.title2).bold()
+            }
 
             // big photo of the tapped day
             if let image = document.imageFor(date: selectedDate) {

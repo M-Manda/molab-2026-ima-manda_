@@ -66,3 +66,16 @@ func loadImageFile(fileName: String) -> Data? {
     guard let filePath = try? documentPath(fileName: fileName) else {return nil}
     return try? Data(contentsOf: filePath)
 }
+
+// Load a json file that ships inside the app read-only, for example, words.json
+// based on load() in ModelData.swift from Apple's SwiftUI tutorial "Building Lists and Navigation" (the Landmarks app)
+// https://developer.apple.com/tutorials/swiftui/building-lists-and-navigation
+func loadBundleJSON<T: Decodable>(_ type: T.Type, fileName: String) throws -> T {
+    // Bundle.main = the app package. url(forResource:) finds a file inside it. nil if it's not there
+    guard let filePath = Bundle.main.url(forResource: fileName, withExtension: nil) else {
+        throw CocoaError(.fileNoSuchFile) // same kind of error Data(contentsOf:) throws for a missing file
+    }
+    let jsonData = try Data(contentsOf: filePath) // file -> bytes
+    let decoder = JSONDecoder()
+    return try decoder.decode(type, from: jsonData) // bytes -> swift value
+}

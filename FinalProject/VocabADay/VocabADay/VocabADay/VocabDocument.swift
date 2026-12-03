@@ -13,11 +13,23 @@ import SwiftUI
 class VocabDocument { // struct gets copied and drifts appart. class is shared so all views can see the same data.
     var model: VocabModel // model changes
     let saveFileName = "vocab.json" // never changes
+    var words: [Word] = [] // the 90 words from words.json
+    let startDate = DateComponents(calendar: .current, year: 2026, month: 12, day: 1).date! // day 0 = first word crepuscular
     
     
     // app starts -> VocabDocument.init -> VocabModel(JSONfileName:) -> loadJSON -> reads vocab.json
+//    init() {
+//        model = VocabModel(JSONfileName: saveFileName) // It is the initializer in VocabModelJSON.swift. It calls loadJSON. If the files exists, get saved entries back.
+//    }
+    
     init() {
-        model = VocabModel(JSONfileName: saveFileName) // It is the initializer in VocabModelJSON.swift. It calls loadJSON. If the files exists, get saved entries back.
+        model = VocabModel(JSONfileName: saveFileName)
+        do {
+            let wordList = try loadBundleJSON(WordList.self, fileName: "words.json") // decode the whole file
+            words = wordList.words // keep only the array of words
+        } catch { // words.json ships with the app, so if it doesn't load it's my bug, not the user's. Crash right away with the reason. Landmarks does the same with fatalError.
+            fatalError("Couldn't load words.json: \(error)")
+        }
     }
     
     func saveModel() {
@@ -83,5 +95,16 @@ class VocabDocument { // struct gets copied and drifts appart. class is shared s
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd" // mm = minutes, so it must be capital
         return formatter.string(from: date)
+    }
+    
+    // Which word belongs to this date. Same date -> always the same word
+    func wordFor(date: Date) -> Word {
+        let calendar = Calendar.current
+        // startOfDay = midnight
+        let dayNumber = calendar.dateComponents([.day],
+                                                from: calendar.startOfDay(for: startDate),
+                                                to: calendar.startOfDay(for: date)).day! // days between start and this date
+        let index = ((dayNumber % words.count) + words.count) % words.count // wrap around the list. Works for negative numbers too
+        return words[index]
     }
 }

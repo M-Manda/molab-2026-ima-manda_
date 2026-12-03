@@ -10,9 +10,13 @@ import PhotosUI // photosPicker is here
 
 struct TodayVocabView: View {
     @Environment(VocabDocument.self) var document  // the shared document from VocabADayapp
+
+// I wanna keep it for the old memory. I have a better version now, right below.
+//    let word = "Halcyon" // It's hardcoded only for now. I'll fix it later. I promise
+//    let meaning = "Peaceful, calm, or tranquil (often used to describe quiet, golden moments of respite)."
     
-    let word = "Halcyon" // It's hardcoded only for now. I'll fix it later. I promise
-    let meaning = "Peaceful, calm, or tranquil (often used to describe quiet, golden moments of respite)."
+    var todayWord: Word { document.wordFor(date: Date()) } // Asks for the vocab associated with this date. asks the document every time the view draws
+    
     
     @State private var selectedItem: PhotosPickerItem? // not a picture yet. Just a reference to a photo in the library.
     @State private var showCamera = false
@@ -20,10 +24,29 @@ struct TodayVocabView: View {
     
     var body: some View {
         VStack {
-            Text(word)
+            Text(todayWord.word) // lowercase, like a dictionary entry
                 .font(.largeTitle)
                 .bold()
-            Text(meaning)
+            Text("\(todayWord.partOfSpeech). \(todayWord.pronunciation.sayIt)") // adjective. HAL-see-un
+                .font(.subheadline)
+                .foregroundStyle(.gray)
+            Text(todayWord.meaning)
+
+            // DisclosureGroup = tap to open, close. Keeps the long story hidden until you want it
+            // https://developer.apple.com/documentation/swiftui/disclosuregroup
+            DisclosureGroup("Where it comes from") {
+                VStack(alignment: .leading) {
+                    Text("\(todayWord.origin.language), \(todayWord.origin.country)").bold()
+                    Text(todayWord.origin.story)
+                    if let note = todayWord.origin.note { // only shows for the 2 words that have one
+                        Text(note).font(.caption).foregroundStyle(.gray)
+                    }
+                }
+            }
+
+            Text("\(todayWord.photoHint)") // what to take a picture of today
+                .font(.footnote)
+                .italic()
             Spacer()
             // ask the document for today's picture. nil = no picture yet
             if let image = document.imageFor(date:Date()) { // asking for an image with today's date from document
@@ -87,13 +110,13 @@ struct TodayVocabView: View {
             // loadTransferable = give me this photo as raw bytes (Data)
             // await = wait here until the bytes are ready
             guard let data = try? await selectedItem?.loadTransferable(type: Data.self) else { return } // await = Pause this asynchronous task here until the operation finishes. It doesn't freeze the entire app. Other work can continue.
-            document.saveImage(data: data, date: Date(), word: word) // function in VocabDocument
+            document.saveImage(data: data, date: Date(), word: todayWord.word) // function in VocabDocument
         }
     }
     func saveCameraPhoto(_ image: UIImage) {
         // UIImage -> Data so it can go in the JSON. 0.8 = good quality, smaller file
         guard let data = image.jpegData(compressionQuality: 0.8) else { return }
-        document.saveImage(data: data, date: Date(), word: word) // same function the PhotosPicker uses
+        document.saveImage(data: data, date: Date(), word: todayWord.word) // same function the PhotosPicker uses
     }
 }
 
