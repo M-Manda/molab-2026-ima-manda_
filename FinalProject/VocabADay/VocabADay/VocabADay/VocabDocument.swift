@@ -15,7 +15,7 @@ class VocabDocument { // struct gets copied and drifts appart. class is shared s
     var model: VocabModel // model changes
     let saveFileName = "vocab.json" // never changes
     var words: [Word] = [] // the 90 words from words.json
-    let startDate = DateComponents(calendar: .current, year: 2026, month: 12, day: 1).date! // day 0 = first word crepuscular
+    let startDate = DateComponents(calendar: .current, year: 2026, month: 11, day: 1).date! // day 0 = first word crepuscular
     
     
     // app starts -> VocabDocument.init -> VocabModel(JSONfileName:) -> loadJSON -> reads vocab.json
@@ -58,8 +58,7 @@ class VocabDocument { // struct gets copied and drifts appart. class is shared s
             entry.placeName = nil // the old name belonged to the old photo
             updateItem(item: entry)
         } else { // if there is no entry for this day yet, make a new one
-            let entry = DayEntry(date: date, word: word, imageFile: name)
-            addItem(item: entry)
+            let entry = DayEntry(date: date, word: word, imageFile: name, location: location)
         }
         if let location { // only look up a name if there is a location
             Task { await savePlaceName(location: location, date: date) } // in the background, saving doesn't wait

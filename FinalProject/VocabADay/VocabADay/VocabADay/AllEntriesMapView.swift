@@ -34,20 +34,13 @@ struct AllEntriesMapView: View {
                     Text(entry.word)
                         .font(.caption2).bold()
                         .padding(.horizontal, 4)
-                        .background(.white, in: Capsule())
+                        .background(.black, in: Capsule())
                 }
             }
         }
         .ignoresSafeArea(edges: .bottom)
         .navigationTitle("Map")
-        .onAppear {
-            // debug: what does the map actually get?
-            print("all entries:", document.model.items.count, "with location:", entriesWithLocation.count)
-            for entry in document.model.items {
-                print(entry.date, entry.word, entry.location as Any)
-            }
-        }
-//        .onAppear { region = regionForAllEntries() } // zoom so all photos fit
+        .onAppear { region = regionForAllEntries() } // zoom so all photos fit
     }
 
     // a region that contains every entry
