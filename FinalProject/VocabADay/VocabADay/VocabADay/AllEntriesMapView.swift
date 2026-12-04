@@ -34,7 +34,7 @@ struct AllEntriesMapView: View {
                     Text(entry.word)
                         .font(.caption2).bold()
                         .padding(.horizontal, 4)
-                        .background(.black, in: Capsule())
+                        .background(.white, in: Capsule())
                 }
             }
         }
