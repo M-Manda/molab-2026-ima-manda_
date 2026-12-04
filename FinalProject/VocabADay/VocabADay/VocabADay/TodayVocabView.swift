@@ -67,8 +67,8 @@ struct TodayVocabView: View {
                 }
             }
             // ... photo or "No picture yet" rectangle ends here
+            .padding() // padding for the VStack inside the scroll view (moved here from the bottom)
         }
-        .padding() // padding for the VStack inside the scroll view (moved here from the bottom)
     // safeAreaInset = sticks a view to the bottom edge. The ScrollView ends above it
     // https://developer.apple.com/documentation/swiftui/view/safeareainset(edge:alignment:spacing:content:)
         .safeAreaInset(edge: .bottom) {
