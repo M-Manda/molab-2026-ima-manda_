@@ -17,6 +17,11 @@ struct ContentView: View {
                     Text("Today's Vocab")
                 }
                 NavigationLink {
+                    PastDaysView()
+                } label: {
+                    Text("Past Days")
+                }
+                NavigationLink {
                     CalendarView()
                 } label: {
                     Text("Calendar")

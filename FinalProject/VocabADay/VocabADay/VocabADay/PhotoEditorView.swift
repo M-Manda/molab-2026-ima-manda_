@@ -13,6 +13,7 @@ struct PhotoEditorView: View { // View = this struct conforms to the SwiftUI Vie
     @Environment(VocabDocument.self) var document // Gets the shared VocabDocument from the SwiftUI environment
     @Environment(\.dismiss) var dismiss // dismiss() lets you close the current screen
     let image: UIImage // the photo to draw on, from TodayVocabView
+    let date: Date // which day's entry the drawing belongs to, from TodayVocabView
     @State private var editorModel = MarkupEditorModel() // lets Done reach the drawing (MarkupEditor.swift)
 
     var body: some View {
@@ -27,7 +28,7 @@ struct PhotoEditorView: View { // View = this struct conforms to the SwiftUI Vie
                             Task { // finishedImage is async (it awaits the drawing)
                                 let finished = await editorModel.finishedImage(photo: image) // photo + drawing -> one image
                                 if let data = finished.jpegData(compressionQuality: 0.8) {   // UIImage -> Data for the JSON
-                                    document.saveFilteredImage(data: data, date: Date()) // VocabDocument
+                                    document.saveFilteredImage(data: data, date: date) // VocabDocument
                                 }
                                 dismiss()
                             }

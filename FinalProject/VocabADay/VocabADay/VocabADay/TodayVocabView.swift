@@ -10,19 +10,20 @@ import PhotosUI // photosPicker is here
 
 struct TodayVocabView: View {
     @Environment(VocabDocument.self) var document  // the shared document from VocabADayapp
+    var date = Date() // which day this screen shows. Default = today, so TodayVocabView() still works as before. Past Days passes a different one like TodayVocabView(date: someDay)
 
-// I wanna keep it for the old memory. I have a better version now, right below.
+// I wanna keep it for the old memory (it's my first vocab, so kinda precious). I have a better version now, right below.
 //    let word = "Halcyon" // It's hardcoded only for now. I'll fix it later. I promise
 //    let meaning = "Peaceful, calm, or tranquil (often used to describe quiet, golden moments of respite)."
     
-    var todayWord: Word { document.wordFor(date: Date()) } // Asks for the vocab associated with this date. asks the document every time the view draws
+    var todayWord: Word { document.wordFor(date: date) } // Asks for the vocab associated with this date. asks the document every time the view draws
     
     
     @State private var selectedItem: PhotosPickerItem? // not a picture yet. Just a reference to a photo in the library.
     @State private var showCamera = false
     @State private var showEditor = false
     @StateObject var locationManager = LocationManager() // from 09-Location. Starts the gps when Today opens
-    var todayEntry: DayEntry? { document.model.findEntry(date: Date()) } // today's saved entry, nil = no photo yet
+    var todayEntry: DayEntry? { document.model.findEntry(date: date) } // today's saved entry, nil = no photo yet
     
     var body: some View {
         // https://developer.apple.com/documentation/swiftui/scrollview
@@ -52,7 +53,7 @@ struct TodayVocabView: View {
                     .font(.footnote)
                     .italic()
                 // ask the document for today's picture. nil = no picture yet
-                if let image = document.imageFor(date:Date()) { // asking for an image with today's date from document
+                if let image = document.imageFor(date:date) { // asking for an image with today's date from document
                     image
                         .resizable()
                         .scaledToFit() // overlay before .frame, so the text sits on the photo's corner, not the frame's
@@ -101,7 +102,7 @@ struct TodayVocabView: View {
                 } label: {
                     Text("Draw")
                 }
-                .disabled(document.imageFor(date: Date()) == nil) // nothing to draw on yet
+                .disabled(document.imageFor(date: date) == nil) // nothing to draw on yet
 
                 Spacer()
 
@@ -113,7 +114,7 @@ struct TodayVocabView: View {
             .padding()
             .background(.bar) // .bar = the same blurry background as the navigation bar, so text scrolling underneath doesn't show through messily
         }
-        .navigationTitle("Today")
+        .navigationTitle("The day to remember")
         .fullScreenCover(isPresented: $showCamera) {
             CameraPicker { image in
                 saveCameraPhoto(image)
@@ -121,8 +122,8 @@ struct TodayVocabView: View {
             .ignoresSafeArea()
         }
         .fullScreenCover(isPresented: $showEditor) { // covers the whole screen, like the real Camera app
-            if let image = document.uiImageFor(date: Date()) {
-                PhotoEditorView(image: image)
+            if let image = document.uiImageFor(date: date) {
+                PhotoEditorView(image: image, date: date)
                     .environment(document)
             }
         }
@@ -134,7 +135,7 @@ struct TodayVocabView: View {
             // await = wait here until the bytes are ready
             guard let data = try? await selectedItem?.loadTransferable(type: Data.self) else { return } // await = Pause this asynchronous task here until the operation finishes. It doesn't freeze the entire app. Other work can continue.
             let location = locationFromPhoto(data: data) // gps stored inside the photo
-            document.saveImage(data: data, date: Date(), word: todayWord.word, location: location) // function in VocabDocument
+            document.saveImage(data: data, date: date, word: todayWord.word, location: location) // function in VocabDocument
         }
     }
     func saveCameraPhoto(_ image: UIImage) {
@@ -144,7 +145,7 @@ struct TodayVocabView: View {
         if let last = locationManager.lastLocation { // same as locations() in 09-Location ContentView
             location = Location(id: UUID(), latitude: last.coordinate.latitude, longitude: last.coordinate.longitude)
         }
-        document.saveImage(data: data, date: Date(), word: todayWord.word, location: location)
+        document.saveImage(data: data, date: date, word: todayWord.word, location: location)
     }
 }
 

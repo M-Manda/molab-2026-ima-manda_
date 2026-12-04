@@ -59,6 +59,7 @@ class VocabDocument { // struct gets copied and drifts appart. class is shared s
             updateItem(item: entry)
         } else { // if there is no entry for this day yet, make a new one
             let entry = DayEntry(date: date, word: word, imageFile: name, location: location)
+            addItem(item: entry)
         }
         if let location { // only look up a name if there is a location
             Task { await savePlaceName(location: location, date: date) } // in the background, saving doesn't wait
