@@ -30,7 +30,9 @@ struct CalendarView: View {
         let monthStart = calendar.dateInterval(of: .month, for: selectedDate)!.start // first moment of the selected month
         let dayCount = calendar.range(of: .day, in: .month, for: selectedDate)!.count // calculating number of days
         let blanks = calendar.component(.weekday, from: monthStart) - 1 // calculating emtpy cells before day 1
-
+        let entry = document.model.findEntry(date: selectedDate) // tapped day's entry, nil = nothing that day
+        
+        ScrollView { // whole page scrolls
         VStack {
             HStack { // < December 2026 >
                 Button("<") { selectedDate = calendar.date(byAdding: .month, value: -1, to: selectedDate)! }
@@ -68,13 +70,28 @@ struct CalendarView: View {
                 Text(entry.word).font(.title2).bold()
             }
 
-            // big photo of the tapped day
+            // big photo of the tapped day with the place in the corner
             if let image = document.imageFor(date: selectedDate) {
-                image.resizable().scaledToFit().frame(maxHeight: 300)
+                    image.resizable().scaledToFit()
+                        .overlay(alignment: .bottomTrailing) { // before .frame, same reason as Today
+                            if let place = entry?.locationText {
+                                Text(place)
+                                    .font(.caption)
+                                    .foregroundStyle(.white)
+                                    .shadow(color: .black, radius: 2)
+                                    .padding(8)
+                            }
+                        }
+                        .frame(maxHeight: 300)
+                }
+
+                // map under the photo. Nothing if that day has no location
+                if let location = entry?.location {
+                    EntryMap(location: location)
+                }
             }
-            Spacer()
+            .padding()
         }
-        .padding()
         .navigationTitle("Calendar")
     }
 }

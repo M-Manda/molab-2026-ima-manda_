@@ -21,9 +21,10 @@ struct TodayVocabView: View {
     @State private var selectedItem: PhotosPickerItem? // not a picture yet. Just a reference to a photo in the library.
     @State private var showCamera = false
     @State private var showEditor = false
+    @StateObject var locationManager = LocationManager() // from 09-Location. Starts the gps when Today opens
+    var todayEntry: DayEntry? { document.model.findEntry(date: Date()) } // today's saved entry, nil = no photo yet
     
     var body: some View {
-        // ScrollView = content taller than the screen can scroll
         // https://developer.apple.com/documentation/swiftui/scrollview
         ScrollView {
             VStack(spacing: 12) { // spacing = gap between each item
@@ -54,7 +55,16 @@ struct TodayVocabView: View {
                 if let image = document.imageFor(date:Date()) { // asking for an image with today's date from document
                     image
                         .resizable()
-                        .scaledToFit()
+                        .scaledToFit() // overlay before .frame, so the text sits on the photo's corner, not the frame's
+                        .overlay(alignment: .bottomTrailing) {
+                            if let place = todayEntry?.locationText {
+                                Text(place)
+                                    .font(.caption) // small
+                                    .foregroundStyle(.white)
+                                    .shadow(color: .black, radius: 2) // readable on bright photos
+                                    .padding(8)
+                            }
+                        }
                         .frame(height: 400)
                 } else {
                     Rectangle()
@@ -64,6 +74,10 @@ struct TodayVocabView: View {
                             Text("No picture yet")
                                 .foregroundStyle(.gray)
                         }
+                }
+                // where today's photo was taken. Shows nothing if there's no location
+                if let location = todayEntry?.location {
+                    EntryMap(location: location)
                 }
             }
             // ... photo or "No picture yet" rectangle ends here
@@ -119,13 +133,18 @@ struct TodayVocabView: View {
             // loadTransferable = give me this photo as raw bytes (Data)
             // await = wait here until the bytes are ready
             guard let data = try? await selectedItem?.loadTransferable(type: Data.self) else { return } // await = Pause this asynchronous task here until the operation finishes. It doesn't freeze the entire app. Other work can continue.
-            document.saveImage(data: data, date: Date(), word: todayWord.word) // function in VocabDocument
+            let location = locationFromPhoto(data: data) // gps stored inside the photo
+            document.saveImage(data: data, date: Date(), word: todayWord.word, location: location) // function in VocabDocument
         }
     }
     func saveCameraPhoto(_ image: UIImage) {
         // UIImage -> Data so it can go in the JSON. 0.8 = good quality, smaller file
         guard let data = image.jpegData(compressionQuality: 0.8) else { return }
-        document.saveImage(data: data, date: Date(), word: todayWord.word) // same function the PhotosPicker uses
+        var location: Location? = nil
+        if let last = locationManager.lastLocation { // same as locations() in 09-Location ContentView
+            location = Location(id: UUID(), latitude: last.coordinate.latitude, longitude: last.coordinate.longitude)
+        }
+        document.saveImage(data: data, date: Date(), word: todayWord.word, location: location)
     }
 }
 

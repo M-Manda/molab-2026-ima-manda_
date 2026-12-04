@@ -21,6 +21,11 @@ struct ContentView: View {
                 } label: {
                     Text("Calendar")
                 }
+                NavigationLink {
+                    AllEntriesMapView()
+                } label: {
+                    Text("Map")
+                }
             }
             .navigationTitle("Vocab a Day")
         }

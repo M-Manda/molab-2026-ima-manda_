@@ -8,6 +8,7 @@
 // changes the model and save4s after every change
 
 import SwiftUI
+import MapKit
 
 @Observable // it makes SwiftUI watch the class properties. When model changes, any view that read model redraws automatically.
 class VocabDocument { // struct gets copied and drifts appart. class is shared so all views can see the same data.
@@ -46,17 +47,22 @@ class VocabDocument { // struct gets copied and drifts appart. class is shared s
         saveModel()
     }
     
-    func saveImage(data: Data, date: Date, word: String) {
+    func saveImage(data: Data, date: Date, word: String, location: Location?) {
         let name = fileName(for: date) + ".jpg"
         saveImageFile(data: data, fileName: name) // the photo goes to its own file
         if var entry = model.findEntry(date: date) { // if this day already has an entry, replace its photo
             entry.imageFile = name
             entry.filteredFile = nil // old filter no longer matches the new photo
             entry.date = date // update the time stamp
+            entry.location = location // nil if the new photo has no location
+            entry.placeName = nil // the old name belonged to the old photo
             updateItem(item: entry)
         } else { // if there is no entry for this day yet, make a new one
             let entry = DayEntry(date: date, word: word, imageFile: name)
             addItem(item: entry)
+        }
+        if let location { // only look up a name if there is a location
+            Task { await savePlaceName(location: location, date: date) } // in the background, saving doesn't wait
         }
     }
     
@@ -106,5 +112,20 @@ class VocabDocument { // struct gets copied and drifts appart. class is shared s
                                                 to: calendar.startOfDay(for: date)).day! // days between start and this date
         let index = ((dayNumber % words.count) + words.count) % words.count // wrap around the list. Works for negative numbers too
         return words[index]
+    }
+    // coordinates -> "Shanghai, China". Needs internet, so it runs after the photo is saved
+    // MKReverseGeocodingRequest is from WWDC25 "Go further with MapKit"
+    func savePlaceName(location: Location, date: Date) async {
+        let clLocation = CLLocation(latitude: location.latitude, longitude: location.longitude) // the request wants a CLLocation
+        guard let request = MKReverseGeocodingRequest(location: clLocation) else { return }
+        do {
+            let mapItems = try await request.mapItems // ask apple naps what's at this spot
+            if var entry = model.findEntry(date: date) {
+                entry.placeName = mapItems.first?.addressRepresentations?.cityWithContext // city
+                updateItem(item: entry) // saves the json again with the name
+            }
+        } catch {
+            print("place name error", error) // offline, locationText shows the numbers instead
+        }
     }
 }
