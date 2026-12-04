@@ -23,49 +23,57 @@ struct TodayVocabView: View {
     @State private var showEditor = false
     
     var body: some View {
-        VStack {
-            Text(todayWord.word) // lowercase, like a dictionary entry
-                .font(.largeTitle)
-                .bold()
-            Text("\(todayWord.partOfSpeech). \(todayWord.pronunciation.sayIt)") // adjective. HAL-see-un
-                .font(.subheadline)
-                .foregroundStyle(.gray)
-            Text(todayWord.meaning)
-
-            // DisclosureGroup = tap to open, close. Keeps the long story hidden until you want it
-            // https://developer.apple.com/documentation/swiftui/disclosuregroup
-            DisclosureGroup("Where it comes from") {
-                VStack(alignment: .leading) {
-                    Text("\(todayWord.origin.language), \(todayWord.origin.country)").bold()
-                    Text(todayWord.origin.story)
-                    if let note = todayWord.origin.note { // only shows for the 2 words that have one
-                        Text(note).font(.caption).foregroundStyle(.gray)
+        // ScrollView = content taller than the screen can scroll
+        // https://developer.apple.com/documentation/swiftui/scrollview
+        ScrollView {
+            VStack(spacing: 12) { // spacing = gap between each item
+                Text(todayWord.word) // lowercase, like a dictionary entry
+                    .font(.largeTitle)
+                    .bold()
+                Text("\(todayWord.partOfSpeech). \(todayWord.pronunciation.sayIt)") // adjective. HAL-see-un
+                    .font(.subheadline)
+                    .foregroundStyle(.gray)
+                Text(todayWord.meaning)
+                
+                // DisclosureGroup = tap to open, close. Keeps the long story hidden until you want it
+                // https://developer.apple.com/documentation/swiftui/disclosuregroup
+                DisclosureGroup("Where it comes from") {
+                    VStack(alignment: .leading) {
+                        Text("\(todayWord.origin.language), \(todayWord.origin.country)").bold()
+                        Text(todayWord.origin.story)
+                        if let note = todayWord.origin.note { // only shows for the 2 words that have one
+                            Text(note).font(.caption).foregroundStyle(.gray)
+                        }
                     }
                 }
+                
+                Text("\(todayWord.photoHint)") // what to take a picture of today
+                    .font(.footnote)
+                    .italic()
+                // ask the document for today's picture. nil = no picture yet
+                if let image = document.imageFor(date:Date()) { // asking for an image with today's date from document
+                    image
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 400)
+                } else {
+                    Rectangle()
+                        .fill(Color.green.opacity(0.15))
+                        .frame(height: 400)
+                        .overlay {
+                            Text("No picture yet")
+                                .foregroundStyle(.gray)
+                        }
+                }
             }
-
-            Text("\(todayWord.photoHint)") // what to take a picture of today
-                .font(.footnote)
-                .italic()
-            Spacer()
-            // ask the document for today's picture. nil = no picture yet
-            if let image = document.imageFor(date:Date()) { // asking for an image with today's date from document
-                image
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 400)
-            } else {
-                Rectangle()
-                    .fill(Color.green.opacity(0.15))
-                    .frame(height: 400)
-                    .overlay {
-                        Text("No picture yet")
-                            .foregroundStyle(.gray)
-                    }
-            }
-            Spacer()
-            // $selectedItem = binding. The picker writes the chosen photo into selectedItem
-            HStack {
+            // ... photo or "No picture yet" rectangle ends here
+        }
+        .padding() // padding for the VStack inside the scroll view (moved here from the bottom)
+    // safeAreaInset = sticks a view to the bottom edge. The ScrollView ends above it
+    // https://developer.apple.com/documentation/swiftui/view/safeareainset(edge:alignment:spacing:content:)
+        .safeAreaInset(edge: .bottom) {
+        // $selectedItem = binding. The picker writes the chosen photo into selectedItem
+        HStack {
                 Button {
                     showCamera = true
                 } label: {
@@ -88,8 +96,9 @@ struct TodayVocabView: View {
                 }
                 .onChange(of: selectedItem, loadImage) // when selectedItem changes, run loadImage
             }
+            .padding()
+            .background(.bar) // .bar = the same blurry background as the navigation bar, so text scrolling underneath doesn't show through messily
         }
-        .padding()
         .navigationTitle("Today")
         .fullScreenCover(isPresented: $showCamera) {
             CameraPicker { image in
