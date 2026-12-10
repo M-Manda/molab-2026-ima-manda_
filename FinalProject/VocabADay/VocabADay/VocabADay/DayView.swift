@@ -7,6 +7,7 @@
 
 import SwiftUI
 import PhotosUI // photosPicker is here
+import AVFoundation // Apple's framework for audio and video. It ha the speaking voice, the recorder and the player.
 
 struct DayView: View {
     @Environment(VocabDocument.self) var document  // the shared document from VocabADayapp
@@ -33,6 +34,7 @@ struct DayView: View {
         ScrollView {
             VStack(spacing: 12) { // spacing = gap between each item
                 WordHeader(word: dayWord) // word, pronunciation, meaning, where it comes from
+                VoiceRow(date: date, canRecord: true) // record + > play
 
                 Text("\(dayWord.photoHint)") // what to take a picture of today
                     .font(.footnote)
@@ -207,17 +209,34 @@ struct PhotoSwiper: View {
     }
 }
 
+// MARK: - Sound
+
+// play through the loudspeaker, even when the phone's silent switch is on. By default iOS mutes app sounds on silent, so hear would seem broken
+func useSpeaker() {
+    try? AVAudioSession.sharedInstance().setCategory(.playback)
+    try? AVAudioSession.sharedInstance().setActive(true)
+}
+
 // MARK: - WordHeader
 
 // the word part at the top. Shared by DayView and CalendarView
 struct WordHeader: View {
     let word: Word
+    @State private var synthesizer = AVSpeechSynthesizer() // kept in @State, or it gets thrown away mid-word and goes silent
 
     var body: some View {
         VStack(spacing: 12) {
-            Text(word.word) // lowercase, like a dictionary entry
-                .font(.largeTitle)
-                .bold()
+            HStack {
+                Text(word.word) // lowercase, like a dictionary entry
+                    .font(.largeTitle)
+                    .bold()
+                Button {
+                    say(word.word)
+                } label: {
+                    Image(systemName: "speaker.wave.2.fill") // hear
+                        .font(.title2)
+                }
+            }
             Text("\(word.partOfSpeech). \(word.pronunciation.sayIt)") // adjective. HAL-see-un
                 .font(.subheadline)
                 .foregroundStyle(.gray)
@@ -234,6 +253,122 @@ struct WordHeader: View {
                     }
                 }
             }
+        }
+    }
+    // text-to-speech: Apple's built-in voice says the word
+    // https://developer.apple.com/documentation/avfaudio/avspeechsynthesizer
+    func say(_ text: String) {
+        useSpeaker()
+        let utterance = AVSpeechUtterance(string: text) // what to say
+        utterance.voice = AVSpeechSynthesisVoice(language: "en-US") // American English voice
+        utterance.rate = 0.4 // 0 = slowest, 0.5 = normal, 1 = fastest. A bit slower so you hear each sound
+        synthesizer.speak(utterance)
+    }
+}
+
+// MARK: - Recorder
+
+// based on Recorder.swift from molab-itp/10-SpeakUp (Paul Hudson), without the transcribing part
+class Recorder: ObservableObject {
+    @Published var isRecording = false
+    @Published var errorMessage = ""
+    private var audioRecorder: AVAudioRecorder? // kept here, or it would stop as soon as start() ends
+
+    func start(fileName: String) async {
+        // ask for the microphone the first time
+        // the sample uses AVAudioSession.requestRecordPermission, which is deprecated since iOS 17
+        guard await AVAudioApplication.requestRecordPermission() else {
+            errorMessage = "Allow the microphone in Settings to record."
+            return
+        }
+        // same settings as the sample: .m4a file, 44100 samples per second, cd quality, 1 channel (mono)
+        let settings: [String: Any] = [
+            AVFormatIDKey: kAudioFormatMPEG4AAC,
+            AVSampleRateKey: 44100,
+            AVNumberOfChannelsKey: 1
+        ]
+        do {
+            let session = AVAudioSession.sharedInstance()
+            // record + play. .defaultToSpeaker = play out loud, not quietly through the ear speaker for calls
+            try session.setCategory(.playAndRecord, options: .defaultToSpeaker)
+            try session.setActive(true)
+            let url = try documentPath(fileName: fileName) // my function from SaveLoadJSON
+            audioRecorder = try AVAudioRecorder(url: url, settings: settings) // same file name = replaces the old recording
+            audioRecorder?.record()
+            isRecording = true
+            errorMessage = ""
+        } catch {
+            errorMessage = "Couldn't start recording: \(error.localizedDescription)"
+        }
+    }
+
+    func stop() {
+        audioRecorder?.stop() // finishes writing the .m4a file
+        isRecording = false
+    }
+}
+
+// MARK: - VoiceRow
+
+// record (day view only) + > play my recording (day view and calendar)
+// playing is based on PlaybackView.swift from molab-itp/10-SpeakUp
+struct VoiceRow: View {
+    @Environment(VocabDocument.self) var document
+    let date: Date
+    var canRecord = false // true on the day view, false on the calendar (play only)
+
+    @StateObject private var recorder = Recorder()
+    @State private var player: AVAudioPlayer? // kept here, or it stops right away (same as the sample)
+
+    var recordingFile: String? { document.model.findEntry(date: date)?.recordingFile } // nil = no recording that day
+
+    var body: some View {
+        if canRecord || recordingFile != nil { // calendar with no recording: show nothing
+            VStack(alignment: .leading) {
+                HStack {
+                    if canRecord {
+                        if recorder.isRecording {
+                            Button {
+                                recorder.stop()
+                                document.saveRecording(date: date) // remember that this day has a recording
+                            } label: {
+                                Label("Stop", systemImage: "stop.circle.fill")
+                            }
+                            .tint(.red)
+                        } else {
+                            Button {
+                                Task { await recorder.start(fileName: document.recordingName(for: date)) }
+                            } label: {
+                                Label("Record yourself", systemImage: "mic.circle")
+                            }
+                        }
+                    }
+                    Spacer()
+                    if let recordingFile, !recorder.isRecording { // no playing while recording
+                        Button {
+                            play(recordingFile)
+                        } label: {
+                            Label("My recording", systemImage: "play.circle")
+                        }
+                    }
+                }
+                if !recorder.errorMessage.isEmpty {
+                    Text(recorder.errorMessage)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
+            }
+        }
+    }
+
+    func play(_ file: String) {
+        do {
+            useSpeaker()
+            let url = try documentPath(fileName: file) // the sample uses URL.documentsDirectory, same folder
+            player = try AVAudioPlayer(contentsOf: url)
+            player?.play()
+        } catch {
+            print("play error", error)
         }
     }
 }

@@ -71,6 +71,7 @@ struct DayEntry: Identifiable, Codable {
     var photos: [Photo] = [] // in the order they were added. Empty = no photos yet
     var lastPhotoNumber = 0 // files names goes like -1, -2, -3..., and the highest next numbers are used. It should make sure that the file names are unique
     var note: String = "" // one note for the whole day
+    var recordingFile: String? = nil // 2026-12-10-voice.m4a. nil = no recording yet
 }
 
 //  Created by uurdmandakh munkhbayar on 2026.11.11.

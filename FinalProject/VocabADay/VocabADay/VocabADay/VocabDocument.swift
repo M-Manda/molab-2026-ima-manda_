@@ -92,6 +92,18 @@ class VocabDocument { // struct gets copied and drifts appart. class is shared s
         entry.note = note
         saveEntry(entry)
     }
+    
+    // one recording per day. Recording again writes over the same file
+    func recordingName(for date: Date) -> String {
+        fileName(for: date) + "-voice.m4a" // 2026-12-10-voice.m4a
+    }
+
+    // after Stop: remember that this day has a recording
+    func saveRecording(date: Date) {
+        var entry = entryFor(date: date) // the day, or a new one if it has nothing yet
+        entry.recordingFile = recordingName(for: date)
+        saveEntry(entry)
+    }
 
     // one photo file -> Image
     func image(file: String) -> Image? {

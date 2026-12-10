@@ -91,6 +91,7 @@ struct CalendarView: View {
                 }
 
                 WordHeader(word: document.wordFor(date: selectedDate)) // same header as DayView
+                VoiceRow(date: selectedDate) // > play only. Hidden if that day has no recording
 
                 // the day's photos, swipeable. No onDelete = no X here
                 if let entry, !entry.photos.isEmpty {
