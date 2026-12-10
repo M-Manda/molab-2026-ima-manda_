@@ -21,30 +21,16 @@ struct VocabADayApp: App {
 
 struct ContentView: View {
     var body: some View {
-        NavigationStack {
-            List {
-                NavigationLink {
-                    TodayVocabView()
-                } label: {
-                    Text("Today's Vocab")
-                }
-                NavigationLink {
-                    CalendarView()
-                } label: {
-                    Text("Calendar")
-                }
-                NavigationLink {
-                    AllEntriesMapView()
-                } label: {
-                    Text("Map")
-                }
-            }
-            .navigationTitle("Vocab a Day")
+        NavigationStack { // needed so Edit and the map icon can open new screens
+            CalendarView()
         }
+        .environment(document)
     }
 }
 
 #Preview {
-    ContentView()
-        .environment(VocabDocument())
+    NavigationStack {
+        CalendarView()
+    }
+    .environment(VocabDocument())
 }

@@ -13,12 +13,12 @@ import SwiftUI
 
 struct CalendarView: View {
     @Environment(VocabDocument.self) var document
-    @State private var selectedDate = Date.now // the tapped day. Its month is the month we show
+    @State private var selectedDate = Date.now // the tapped day. Starts on today. Its month is the month we show
 
     let calendar = Calendar.current
     let columns = [
         GridItem(.flexible()), // GridItem = one column or row in a grid
-        GridItem(.flexible()), // .flexible() = can expand or srhink to share available space
+        GridItem(.flexible()), // .flexible() = can expand or shrink to share available space
         GridItem(.flexible()),
         GridItem(.flexible()),
         GridItem(.flexible()),
@@ -28,66 +28,110 @@ struct CalendarView: View {
 
     var body: some View {
         let monthStart = calendar.dateInterval(of: .month, for: selectedDate)!.start // first moment of the selected month
-        let dayCount = calendar.range(of: .day, in: .month, for: selectedDate)!.count // calculating number of days
-        let blanks = calendar.component(.weekday, from: monthStart) - 1 // calculating emtpy cells before day 1
-        let entry = document.model.findEntry(date: selectedDate) // tapped day's entry, nil = nothing that day
-        
-        ScrollView { // whole page scrolls
-        VStack {
-            HStack { // < December 2026 >
-                Button("<") { selectedDate = calendar.date(byAdding: .month, value: -1, to: selectedDate)! }
-                // byAdding = tellc the calendar to add or subtract a date component
-                // .month = the component is month
-                // value: -1 = subtract one month
-                // to: start from the currently selected date
-                Spacer()
-                Text(selectedDate.formatted(.dateTime.month(.wide).year())).font(.title2).bold()
-                Spacer()
-                Button(">") { selectedDate = calendar.date(byAdding: .month, value: 1, to: selectedDate)! }
-            }
+        let dayCount = calendar.range(of: .day, in: .month, for: selectedDate)!.count // number of days in the month
+        let blanks = calendar.component(.weekday, from: monthStart) - 1 // empty cells before day 1
+        let entry = document.model.findEntry(date: selectedDate) // selected day's entry, nil = nothing saved that day
+        // isDate(_:equalTo:toGranularity: .month) = "same month and year?"
+        let isFirstMonth = calendar.isDate(selectedDate, equalTo: document.startDate, toGranularity: .month) // November 2026
+        let isThisMonth = calendar.isDate(selectedDate, equalTo: Date(), toGranularity: .month)
 
-            LazyVGrid(columns: columns) {
-                ForEach(calendar.shortWeekdaySymbols, id: \.self) { name in
-                    Text(name).font(.caption).foregroundStyle(.gray)
+        ScrollView { // whole page scrolls
+            VStack(spacing: 12) {
+                HStack { // < December 2026 >
+                    Button("<") { moveMonth(by: -1) }
+                        .disabled(isFirstMonth) // no months before the word list starts
+                    Spacer()
+                    Text(selectedDate.formatted(.dateTime.month(.wide).year())).font(.title2).bold()
+                    Spacer()
+                    Button(">") { moveMonth(by: 1) }
+                        .disabled(isThisMonth) // no future months
                 }
-                ForEach(-blanks..<dayCount, id: \.self) { n in // -2, -1, 0, 1, ... 30
-                    if n < 0 {
-                        Color.clear // blank cell before day 1
-                    } else {
-                        let day = calendar.date(byAdding: .day, value: n, to: monthStart)! // Dec 1 + n
-                        Color.green.opacity(0.15)
-                            .frame(height: 44)
-                            .overlay { document.imageFor(date: day)?.resizable().scaledToFill() } // thumbnail, if there is one
-                            .overlay { Text("\(n + 1)").bold().foregroundStyle(.white).shadow(radius: 2) } // day number
-                            .clipped() // cut off the part of the photo outside the square
-                            .onTapGesture { selectedDate = day }
+
+                LazyVGrid(columns: columns) {
+                    ForEach(calendar.shortWeekdaySymbols, id: \.self) { name in
+                        Text(name).font(.caption).foregroundStyle(.gray)
+                    }
+                    ForEach(-blanks..<dayCount, id: \.self) { n in // -2, -1, 0, 1, ... 30
+                        if n < 0 {
+                            Color.clear // blank cell before day 1
+                        } else {
+                            let day = calendar.date(byAdding: .day, value: n, to: monthStart)! // Dec 1 + n
+                            let isToday = calendar.isDateInToday(day)
+                            let isSelected = calendar.isDate(day, inSameDayAs: selectedDate)
+                            let canPick = canSelect(day) // false for future days and days before Nov 1
+
+                            Color.green.opacity(0.15)
+                                .frame(height: 44)
+                                .overlay { document.imageFor(date: day)?.resizable().scaledToFill() } // first photo of the day
+                                .overlay { if isSelected { Color.blue.opacity(0.35) } } // selected = blue tint over the photo
+                                .overlay { Text("\(n + 1)").bold().foregroundStyle(.white).shadow(radius: 2) } // day number on top
+                                .clipped() // cut off the part of the photo outside the square
+                                .overlay { // today = outline. After .clipped so the line isn't cut off
+                                    if isToday {
+                                        RoundedRectangle(cornerRadius: 4).strokeBorder(.blue, lineWidth: 3)
+                                    }
+                                }
+                                .opacity(canPick ? 1 : 0.3) // greyed out if you can't pick it
+                                .onTapGesture {
+                                    if canPick { selectedDate = day }
+                                }
+                        }
                     }
                 }
-            }
-            
-            // the word I learned that day (saved in DayEntry when the photo was saved)
-            if let entry {
-                Text(entry.word).font(.title2).bold()
-            }
 
-            // big photo of the tapped day with the place in the corner
-            // the day's photos, swipeable. No onDelete = no X here
-            if let entry, !entry.photos.isEmpty {
-                PhotoSwiper(photos: entry.photos)
-            }
+                // the selected day, read-only
+                HStack {
+                    Text(selectedDate.formatted(.dateTime.weekday(.wide).month(.abbreviated).day())) // Wednesday, Dec 10
+                        .font(.headline)
+                    Spacer()
+                    NavigationLink("Edit") {
+                        DayView(date: selectedDate) // the editable day view for this day
+                    }
+                    .buttonStyle(.bordered)
+                }
 
-            // pins for all of that day's photos
-            DayMap(photos: entry?.photos ?? [])
+                WordHeader(word: document.wordFor(date: selectedDate)) // same header as DayView
+
+                // the day's photos, swipeable. No onDelete = no X here
+                if let entry, !entry.photos.isEmpty {
+                    PhotoSwiper(photos: entry.photos)
+                }
+
+                // pins for all of that day's photos. Nothing if none has a location
+                DayMap(photos: entry?.photos ?? [])
+
+                // the day's note, read-only. Hidden if there's no note
+                if let entry, !entry.note.isEmpty {
+                    Text(entry.note)
+                        .frame(maxWidth: .infinity, alignment: .leading) // left-aligned, full width
+                }
             }
             .padding()
-            // the day's note, read-only. Hidden if there's no note
-            if let entry, !entry.note.isEmpty {
-                Text(entry.note)
-                    .frame(maxWidth: .infinity, alignment: .leading) // left-aligned, full width
-                    .padding()
+        }
+        .navigationTitle("Vocab a Day")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink {
+                    AllEntriesMapView() // the big map of every photo
+                } label: {
+                    Image(systemName: "map") // SF Symbol, map icon
+                }
             }
         }
-        .navigationTitle("Calendar")
+    }
+
+    // can this day be tapped? Only from Nov 1 (first word) to today
+    func canSelect(_ day: Date) -> Bool {
+        let first = calendar.startOfDay(for: document.startDate) // Nov 1, 00:00
+        let today = calendar.startOfDay(for: Date()) // today, 00:00
+        let thisDay = calendar.startOfDay(for: day)
+        return thisDay >= first && thisDay <= today
+    }
+
+    // < and > : same day number in the next/previous month, but never outside Nov 1 ... today
+    func moveMonth(by value: Int) {
+        let moved = calendar.date(byAdding: .month, value: value, to: selectedDate)!
+        selectedDate = min(max(moved, document.startDate), Date()) // max = not before Nov 1, min = not after today
     }
 }
 

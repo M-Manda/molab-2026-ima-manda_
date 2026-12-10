@@ -8,15 +8,15 @@
 import SwiftUI
 import PhotosUI // photosPicker is here
 
-struct TodayVocabView: View {
+struct DayView: View {
     @Environment(VocabDocument.self) var document  // the shared document from VocabADayapp
-    var date = Date() // which day this screen shows. Default = today, so TodayVocabView() still works as before. Past Days passes a different one like TodayVocabView(date: someDay)
+    var date = Date() // which day this screen shows. The calendar's Edit button passes the selected day.
 
 // I wanna keep it for the old memory (it's my first vocab, so kinda precious). I have a better version now, right below.
 //    let word = "Halcyon" // It's hardcoded only for now. I'll fix it later. I promise
 //    let meaning = "Peaceful, calm, or tranquil (often used to describe quiet, golden moments of respite)."
     
-    var todayWord: Word { document.wordFor(date: date) } // Asks for the vocab associated with this date. asks the document every time the view draws
+    var dayWrod: Word { document.wordFor(date: date) } // Asks for the vocab associated with this date. asks the document every time the view draws
     
     
     @State private var selectedItem: PhotosPickerItem? // not a picture yet. Just a reference to a photo in the library.
@@ -26,38 +26,20 @@ struct TodayVocabView: View {
     @State private var note = "" // what's in the note box
     @FocusState private var noteFocused: Bool // true while the keyboard is up for the note
     @StateObject var locationManager = LocationManager() // from 09-Location. Starts the gps when this screen opens
-    var todayEntry: DayEntry? { document.model.findEntry(date: date) } // this day's saved entry, nil = nothing yet
+    var dayEntry: DayEntry? { document.model.findEntry(date: date) } // this day's saved entry, nil = nothing yet
 
     var body: some View {
         // https://developer.apple.com/documentation/swiftui/scrollview
         ScrollView {
             VStack(spacing: 12) { // spacing = gap between each item
-                Text(todayWord.word) // lowercase, like a dictionary entry
-                    .font(.largeTitle)
-                    .bold()
-                Text("\(todayWord.partOfSpeech). \(todayWord.pronunciation.sayIt)") // adjective. HAL-see-un
-                    .font(.subheadline)
-                    .foregroundStyle(.gray)
-                Text(todayWord.meaning)
+                WordHeader(word: todayWord) // word, pronunciation, meaning, where it comes from
 
-                // DisclosureGroup = tap to open, close. Keeps the long story hidden until you want it
-                // https://developer.apple.com/documentation/swiftui/disclosuregroup
-                DisclosureGroup("Where it comes from") {
-                    VStack(alignment: .leading) {
-                        Text("\(todayWord.origin.language), \(todayWord.origin.country)").bold()
-                        Text(todayWord.origin.story)
-                        if let note = todayWord.origin.note { // only shows for the 2 words that have one
-                            Text(note).font(.caption).foregroundStyle(.gray)
-                        }
-                    }
-                }
-
-                Text("\(todayWord.photoHint)") // what to take a picture of today
+                Text("\(dayWrod.photoHint)") // what to take a picture of today
                     .font(.footnote)
                     .italic()
 
                 // the day's photos. Swipe if there's more than one
-                if let entry = todayEntry, !entry.photos.isEmpty {
+                if let entry = dayEntry, !entry.photos.isEmpty {
                     PhotoSwiper(photos: entry.photos, onDelete: { photo in
                         document.deletePhoto(photo, date: date)
                     })
@@ -72,7 +54,7 @@ struct TodayVocabView: View {
                 }
 
                 // pins for all of this day's photos. Shows nothing if none has a location
-                DayMap(photos: todayEntry?.photos ?? [])
+                DayMap(photos: dayEntry?.photos ?? [])
 
                 // note for the whole day
                 TextField("Write about today...", text: $note, axis: .vertical) // .vertical = grows to more lines as you type
@@ -84,7 +66,7 @@ struct TodayVocabView: View {
             .padding() // padding for the VStack inside the scroll view
         }
         .scrollDismissesKeyboard(.interactively) // drag down to hide the keyboard, like Messages
-        .onAppear { note = todayEntry?.note ?? "" } // load the saved note when the screen opens
+        .onAppear { note = dayEntry?.note ?? "" } // load the saved note when the screen opens
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) { // a bar right above the keyboard
                 Spacer() // push Done to the right
@@ -113,8 +95,8 @@ struct TodayVocabView: View {
             .padding()
             .background(.bar) // the same blurry background as the navigation bar
         }
-        .navigationTitle("The day to remember")
-        // onDismiss runs AFTER the camera has fully closed. Two full screens can't open at the same time,
+        .navigationTitle(date.formatted(.dateTime.month(.abbreviated).day())) // Dec 10
+        // onDismiss runs after the camera has fully closed. Two full screens can't open at the same time,
         // so the editor waits until now
         .fullScreenCover(isPresented: $showCamera, onDismiss: {
             newPhoto = cameraPhoto
@@ -225,9 +207,40 @@ struct PhotoSwiper: View {
     }
 }
 
+// MARK: - WordHeader
+
+// the word part at the top. Shared by DayView and CalendarView
+struct WordHeader: View {
+    let word: Word
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text(word.word) // lowercase, like a dictionary entry
+                .font(.largeTitle)
+                .bold()
+            Text("\(word.partOfSpeech). \(word.pronunciation.sayIt)") // adjective. HAL-see-un
+                .font(.subheadline)
+                .foregroundStyle(.gray)
+            Text(word.meaning)
+
+            // DisclosureGroup = tap to open, close. Keeps the long story hidden until you want it
+            // https://developer.apple.com/documentation/swiftui/disclosuregroup
+            DisclosureGroup("Where it comes from") {
+                VStack(alignment: .leading) {
+                    Text("\(word.origin.language), \(word.origin.country)").bold()
+                    Text(word.origin.story)
+                    if let note = word.origin.note { // only shows for the 2 words that have one
+                        Text(note).font(.caption).foregroundStyle(.gray)
+                    }
+                }
+            }
+        }
+    }
+}
+
 #Preview {
     NavigationStack {
-        TodayVocabView()
+        DayView()
             .environment(VocabDocument())
     }
 }
