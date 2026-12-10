@@ -8,6 +8,8 @@
 import SwiftUI
 import PhotosUI // photosPicker is here
 import AVFoundation // Apple's framework for audio and video. It ha the speaking voice, the recorder and the player.
+import Combine // ObservableObject and @Published live here. It's for the recorder
+
 
 struct DayView: View {
     @Environment(VocabDocument.self) var document  // the shared document from VocabADayapp
@@ -260,7 +262,13 @@ struct WordHeader: View {
     func say(_ text: String) {
         useSpeaker()
         let utterance = AVSpeechUtterance(string: text) // what to say
-        utterance.voice = AVSpeechSynthesisVoice(language: "en-US") // American English voice
+        // all American English voices installed on this phone
+        let voices = AVSpeechSynthesisVoice.speechVoices().filter { voice in voice.language == "en-US" }
+        // best one available: premium, then enhanced, then the basic default
+        utterance.voice = voices.first { voice in voice.quality == .premium }
+            ?? voices.first { voice in voice.quality == .enhanced }
+            ?? AVSpeechSynthesisVoice(language: "en-US")
+//        utterance.voice = AVSpeechSynthesisVoice(language: "en-US") // American English voice
         utterance.rate = 0.4 // 0 = slowest, 0.5 = normal, 1 = fastest. A bit slower so you hear each sound
         synthesizer.speak(utterance)
     }
