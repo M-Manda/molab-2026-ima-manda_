@@ -33,26 +33,44 @@ struct VocabModel: Codable {
 }
 
 //  Created by uurdmandakh munkhbayar on 2026.11.11.
-// MARK: - DayEntry
+// MARK: - Photo
 
-struct DayEntry: Identifiable, Codable {
+// one photo. A day can have many (DayEntry.photos)
+struct Photo: Identifiable, Codable {
     var id = UUID()
-    var date = Date() // creates a value holding the exact moment the code runs
-    var word: String = "" // the vocab word for that day
-    var imageFile: String? = nil // 2026-11-13.jpg
-    var filteredFile: String? = nil // 2026-11-13-edited.jpg, nil = not edited
-    var location: Location? = nil // where the photo was taken (Location.swift). nil = no location
+    var file: String // 2026-12-10-1.jpg. The drawing is already in
+    var time: Date? = nil // when it was taken. nil = unknown
+    var location: Location? = nil // where it was taken. nil = no location
     var placeName: String? = nil // "Shanghai, China". Looked up after saving (needs internet)
 
-        // text for the photo's corner, the name if we have it, otherwise the numbers
+    // moved here from DayEntry. every photo has its own place now
     var locationText: String? {
         if let placeName { return placeName }
         if let location {
             return String(format: "%.4f, %.4f", location.latitude, location.longitude) // 09-Location uses "%+.6f"
         }
         return nil
-        // 1 latitude = 111000m, so 0.0001 latitutde is 11.1m. I think that's precise enough
+        // 1 latitude = 111000m, so 0.0001 latitude is 11.1m. I think that precise enough
     }
+
+    // 23:59. HH = 24-hour clock (hh would be 12-hour, like 11:59)
+    var timeText: String? {
+        guard let time else { return nil }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+        return formatter.string(from: time)
+    }
+}
+
+// MARK: - DayEntry
+
+struct DayEntry: Identifiable, Codable {
+    var id = UUID()
+    var date = Date() // creates a value holding the exact moment the code runs
+    var word: String = "" // the vocab word for that day
+    var photos: [Photo] = [] // in the order they were added. Empty = no photos yet
+    var lastPhotoNumber = 0 // files names goes like -1, -2, -3..., and the highest next numbers are used. It should make sure that the file names are unique
+    var note: String = "" // one note for the whole day
 }
 
 //  Created by uurdmandakh munkhbayar on 2026.11.11.

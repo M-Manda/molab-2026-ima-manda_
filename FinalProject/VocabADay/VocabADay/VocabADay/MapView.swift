@@ -8,21 +8,39 @@
 import SwiftUI
 import MapKit
 
+// a region that fits all these locations. Used by DayMap and AllEntriesMapView
+func regionToFit(_ locations: [Location]) -> MKCoordinateRegion {
+    if locations.isEmpty { // nothing to show: the whole world
+        return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 0, longitude: 0),
+                                  span: MKCoordinateSpan(latitudeDelta: 180, longitudeDelta: 360))
+    }
+    let latitudes = locations.map { location in location.latitude }
+    let longitudes = locations.map { location in location.longitude }
+    let minLat = latitudes.min()!, maxLat = latitudes.max()! // ! is safe, not empty (checked above)
+    let minLon = longitudes.min()!, maxLon = longitudes.max()!
+
+    let center = CLLocationCoordinate2D(latitude: (minLat + maxLat) / 2, // halfway between
+                                        longitude: (minLon + maxLon) / 2)
+    let span = MKCoordinateSpan(latitudeDelta: max((maxLat - minLat) * 1.5, 0.01),   // 1.5 = some space around the edges
+                                longitudeDelta: max((maxLon - minLon) * 1.5, 0.01))  // 0.01 = minimum, for a single photo
+    return MKCoordinateRegion(center: center, span: span)
+}
+
 // small map with one pin, shown under a photo
 // Map(coordinateRegion:annotationItems:) + MapMarker from molab-itp/09-Location ContentView.swift
-struct EntryMap: View {
-    let location: Location
+struct DayMap: View {
+    let photos: [Photo]
 
     var body: some View {
-        // the sample uses delta 0.001. 0.005 shows a bit more of the neighborhood
-        let region = MKCoordinateRegion(center: location.coordinate,
-                                        span: MKCoordinateSpan(latitudeDelta: 0.005, longitudeDelta: 0.005))
-        Map(coordinateRegion: .constant(region), // .constant = a binding that never changes, so the map stays on the pin
-            annotationItems: [location]) { location in // one-item array, like locations() in the sample
-            MapMarker(coordinate: location.coordinate)
+        let locations = photos.compactMap { photo in photo.location } // compactMap = map + throw away the nils
+        if !locations.isEmpty { // if there are no photo has that has location, then show nothing
+            Map(coordinateRegion: .constant(regionToFit(locations)), // .constant = fixed, the map stays on the pins
+                annotationItems: locations) { location in
+                MapMarker(coordinate: location.coordinate)
+            }
+            .frame(height: 200)
+            .clipShape(Circle())
         }
-        .frame(height: 200)
-        .clipShape(Circle())
     }
 }
 
@@ -31,7 +49,51 @@ struct EntryMap: View {
 
 // every photo I've taken, placed where I took it
 // Map(coordinateRegion:annotationItems:) from molab-itp/09-Location, MapAnnotation instead of MapMarker to show photos
+
+// one pin on the big map: a photo + the word of its day
+struct MapPin: Identifiable {
+    let id: UUID
+    let photo: Photo
+    let word: String
+}
+
 struct AllEntriesMapView: View {
+    // every photo that has a location, from every day
+    var pins: [MapPin] {
+        var result: [MapPin] = []
+        for entry in document.model.items {
+            for photo in entry.photos where photo.location != nil { // where = skip photos without a location
+                result.append(MapPin(id: photo.id, photo: photo, word: entry.word))
+            }
+        }
+        return result
+    }
+
+    var body: some View {
+        Map(coordinateRegion: $region, annotationItems: pins) { pin in
+            MapAnnotation(coordinate: pin.photo.location!.coordinate) { // ! is safe, pins only has photos with a location
+                VStack(spacing: 2) {
+                    if let image = document.image(file: pin.photo.file) {
+                        image
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 50, height: 50)
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(.white, lineWidth: 2)) // white border
+                            .shadow(radius: 3)
+                    }
+                    Text(pin.word)
+                        .font(.caption2).bold()
+                        .padding(.horizontal, 4)
+                        .background(.white, in: Capsule())
+                }
+            }
+        }
+        .ignoresSafeArea(edges: .bottom)
+        .navigationTitle("Map")
+        .onAppear { region = regionToFit(pins.map { pin in pin.photo.location! }) } // zoom so all photos fit
+    }
+    
     @Environment(VocabDocument.self) var document
     @State private var region = MKCoordinateRegion() // @State because you drag, zoom this map
 

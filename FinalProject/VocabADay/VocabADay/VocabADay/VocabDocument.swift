@@ -48,46 +48,79 @@ class VocabDocument { // struct gets copied and drifts appart. class is shared s
         saveModel()
     }
     
-    func saveImage(data: Data, date: Date, word: String, location: Location?) {
-        let name = fileName(for: date) + ".jpg"
-        saveImageFile(data: data, fileName: name) // the photo goes to its own file
-        if var entry = model.findEntry(date: date) { // if this day already has an entry, replace its photo
-            entry.imageFile = name
-            entry.filteredFile = nil // old filter no longer matches the new photo
-            entry.date = date // update the time stamp
-            entry.location = location // nil if the new photo has no location
-            entry.placeName = nil // the old name belonged to the old photo
+    // that day's entry, or a new empty one if the day has nothing yet (not saved until saveEntry)
+    func entryFor(date: Date) -> DayEntry {
+        model.findEntry(date: date) ?? DayEntry(date: date, word: wordFor(date: date).word) // ?? = if nil, use this instead
+    }
+
+    // add it if it's new, update it if it already exists
+    func saveEntry(_ entry: DayEntry) {
+        if model.findIndex(entry.id) != nil {
             updateItem(item: entry)
-        } else { // if there is no entry for this day yet, make a new one
-            let entry = DayEntry(date: date, word: word, imageFile: name, location: location)
+        } else {
             addItem(item: entry)
         }
-        if let location { // only look up a name if there is a location
-            Task { await savePlaceName(location: location, date: date) } // in the background, saving doesn't wait
+    }
+
+    // a finished photo (drawing included) -> its own .jpg + a Photo in that day's entry
+    func addPhoto(image: UIImage, date: Date, time: Date?, location: Location?) {
+        guard let data = image.jpegData(compressionQuality: 0.8) else { return } // UIImage -> jpg bytes. 0.8 = good quality, smaller file
+        var entry = entryFor(date: date)
+        entry.lastPhotoNumber += 1 // first photo: 0 + 1 = 1
+        let name = fileName(for: date) + "-\(entry.lastPhotoNumber).jpg" // 2026-12-10-1.jpg
+        saveImageFile(data: data, fileName: name)
+        let photo = Photo(file: name, time: time, location: location)
+        entry.photos.append(photo) // goes at the end, so the swiper shows photos in the order you added them
+        saveEntry(entry)
+        if let location { // look up the place name in the background
+            Task { await savePlaceName(location: location, photoID: photo.id, date: date) }
         }
     }
-    
-    // makes sence only when entry already exists
-    func saveFilteredImage(data: Data, date: Date) {
-        if var entry = model.findEntry(date: date) {
-            let name = fileName(for: date) + "-edited.jpg"
-            saveImageFile(data: data, fileName: name)
-            entry.filteredFile = name
-            updateItem(item: entry)
-        }
+
+    // X button: delete the file and take the photo out of the day
+    func deletePhoto(_ photo: Photo, date: Date) {
+        guard var entry = model.findEntry(date: date) else { return }
+        remove(fileName: photo.file) // the function I kept in SaveLoadJSON for this
+        entry.photos.removeAll { item in item.id == photo.id }
+        saveEntry(entry)
     }
-    
-    // Get a picture back out
-    func uiImageFor(date: Date) -> UIImage? {
-        guard let entry = model.findEntry(date: date) else { return nil } // guard = make sure this exists. If it doesn't leave the function now
-        guard let name = entry.filteredFile ?? entry.imageFile else { return nil } // edited one if it exists, else original
-        guard let data = loadImageFile(fileName: name) else {return nil} // read the file
-        return UIImage(data: data)
+
+    // called on every letter typed
+    func saveNote(_ note: String, date: Date) {
+        if model.findEntry(date: date) == nil && note.isEmpty { return } // nothing typed, nothing saved yet: don't make an empty entry
+        var entry = entryFor(date: date)
+        entry.note = note
+        saveEntry(entry)
     }
-    
-    func imageFor(date: Date) -> Image? {
-        guard let uiImage = uiImageFor(date: date) else { return nil }
+
+    // one photo file -> Image
+    func image(file: String) -> Image? {
+        guard let data = loadImageFile(fileName: file), let uiImage = UIImage(data: data) else { return nil }
         return Image(uiImage: uiImage)
+    }
+
+    // the day's FIRST photo, for the calendar squares
+    func imageFor(date: Date) -> Image? {
+        guard let first = model.findEntry(date: date)?.photos.first else { return nil }
+        return image(file: first.file)
+    }
+
+    // coordinates -> "Shanghai, China". Needs internet, so it runs after the photo is saved
+    // MKReverseGeocodingRequest is from WWDC25 "Go further with MapKit"
+    func savePlaceName(location: Location, photoID: UUID, date: Date) async {
+        let clLocation = CLLocation(latitude: location.latitude, longitude: location.longitude) // the request wants a CLLocation
+        guard let request = MKReverseGeocodingRequest(location: clLocation) else { return }
+        do {
+            let mapItems = try await request.mapItems // ask Apple Maps what's at this spot
+            // find the photo again by its id: while we waited, another photo may have been added (or this one deleted)
+            if var entry = model.findEntry(date: date),
+               let index = entry.photos.firstIndex(where: { item in item.id == photoID }) {
+                entry.photos[index].placeName = mapItems.first?.addressRepresentations?.cityWithContext
+                saveEntry(entry)
+            }
+        } catch {
+            print("place name error", error) // offline, locationText shows the numbers instead
+        }
     }
     
     func fileName(for date: Date) -> String {
@@ -105,21 +138,6 @@ class VocabDocument { // struct gets copied and drifts appart. class is shared s
                                                 to: calendar.startOfDay(for: date)).day! // days between start and this date
         let index = ((dayNumber % words.count) + words.count) % words.count // wrap around the list. Works for negative numbers too
         return words[index]
-    }
-    // coordinates -> "Shanghai, China". Needs internet, so it runs after the photo is saved
-    // MKReverseGeocodingRequest is from WWDC25 "Go further with MapKit"
-    func savePlaceName(location: Location, date: Date) async {
-        let clLocation = CLLocation(latitude: location.latitude, longitude: location.longitude) // the request wants a CLLocation
-        guard let request = MKReverseGeocodingRequest(location: clLocation) else { return }
-        do {
-            let mapItems = try await request.mapItems // ask apple naps what's at this spot
-            if var entry = model.findEntry(date: date) {
-                entry.placeName = mapItems.first?.addressRepresentations?.cityWithContext // city
-                updateItem(item: entry) // saves the json again with the name
-            }
-        } catch {
-            print("place name error", error) // offline, locationText shows the numbers instead
-        }
     }
 }
 

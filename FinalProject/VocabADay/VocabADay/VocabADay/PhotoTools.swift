@@ -205,27 +205,24 @@ struct CameraPicker: UIViewControllerRepresentable { // lets SwiftUI show a UIKi
 // MARK: - PhotoEditorView
 
 // The screen around the drawing canvas cancel done buttons
-struct PhotoEditorView: View { // View = this struct conforms to the SwiftUI View protocol
-    @Environment(VocabDocument.self) var document // Gets the shared VocabDocument from the SwiftUI environment
-    @Environment(\.dismiss) var dismiss // dismiss() lets you close the current screen
-    let image: UIImage // the photo to draw on, from TodayVocabView
-    let date: Date // which day's entry the drawing belongs to, from TodayVocabView
-    @State private var editorModel = MarkupEditorModel() // lets Done reach the drawing (MarkupEditor.swift)
+struct PhotoEditorView: View {
+    @Environment(\.dismiss) var dismiss // dismiss() closes this screen
+    let image: UIImage // the new photo, from TodayVocabView
+    let onDone: (UIImage) -> Void // what to do with the finished photo. TodayVocabView decides, like CameraPicker's onCapture
+    @State private var editorModel = MarkupEditorModel() // lets Done reach the drawing (MarkupEditor)
 
     var body: some View {
         NavigationStack {
             MarkupEditor(image: image, model: editorModel)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button("Cancel") { dismiss() } // close without saving
+                        Button("Cancel") { dismiss() } // photo is thrown away, nothing saved
                     }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("Done") {
                             Task { // finishedImage is async (it awaits the drawing)
-                                let finished = await editorModel.finishedImage(photo: image) // photo + drawing -> one image
-                                if let data = finished.jpegData(compressionQuality: 0.8) {   // UIImage -> Data for the JSON
-                                    document.saveFilteredImage(data: data, date: date) // VocabDocument
-                                }
+                                let finished = await editorModel.finishedImage(photo: image) // photo + drawing -> one image (no drawing = just the photo)
+                                onDone(finished)
                                 dismiss()
                             }
                         }

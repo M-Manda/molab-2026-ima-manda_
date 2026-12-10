@@ -71,24 +71,13 @@ struct CalendarView: View {
             }
 
             // big photo of the tapped day with the place in the corner
-            if let image = document.imageFor(date: selectedDate) {
-                    image.resizable().scaledToFit()
-                        .overlay(alignment: .bottomTrailing) { // before .frame, same reason as Today
-                            if let place = entry?.locationText {
-                                Text(place)
-                                    .font(.caption)
-                                    .foregroundStyle(.white)
-                                    .shadow(color: .black, radius: 2)
-                                    .padding(8)
-                            }
-                        }
-                        .frame(maxHeight: 300)
-                }
+            // the day's photos, swipeable. No onDelete = no X here
+            if let entry, !entry.photos.isEmpty {
+                PhotoSwiper(photos: entry.photos)
+            }
 
-                // map under the photo. Nothing if that day has no location
-                if let location = entry?.location {
-                    EntryMap(location: location)
-                }
+            // pins for all of that day's photos
+            DayMap(photos: entry?.photos ?? [])
             }
             .padding()
         }

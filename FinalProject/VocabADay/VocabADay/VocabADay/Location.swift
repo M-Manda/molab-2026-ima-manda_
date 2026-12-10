@@ -87,3 +87,16 @@ func locationFromPhoto(data: Data) -> Location? {
 
     return Location(id: UUID(), latitude: latitude, longitude: longitude)
 }
+
+// photo bytes -> when it was taken. nil if the photo doesn't say
+func timeFromPhoto(data: Data) -> Date? {
+    guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+    guard let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [String: Any] else { return nil }
+    guard let exif = properties[kCGImagePropertyExifDictionary as String] as? [String: Any] else { return nil } // the camera info part (GPS was a different part)
+    guard let text = exif[kCGImagePropertyExifDateTimeOriginal as String] as? String else { return nil } // "2026:12:10 15:42:07"
+
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "en_US_POSIX") // read the numbers exactly as written, whatever language the phone is in
+    formatter.dateFormat = "yyyy:MM:dd HH:mm:ss" // EXIF uses colons in the date too, not dashes
+    return formatter.date(from: text)
+}
