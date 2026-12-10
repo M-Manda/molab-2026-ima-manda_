@@ -63,15 +63,15 @@ struct CalendarView: View {
                             Color.green.opacity(0.15)
                                 .frame(height: 44)
                                 .overlay { document.imageFor(date: day)?.resizable().scaledToFill() } // first photo of the day
-                                .overlay { if isSelected { Color.blue.opacity(0.35) } } // selected = blue tint over the photo
-                                .overlay { Text("\(n + 1)").bold().foregroundStyle(.white).shadow(radius: 2) } // day number on top
+                                .overlay { if isSelected { Color.green.opacity(0.35) } } // selected = green tint over the photo
+                                .overlay { Text("\(n + 1)").bold().foregroundStyle(.white).shadow(radius: 3) } // day number on top
                                 .clipped() // cut off the part of the photo outside the square
                                 .overlay { // today = outline. After .clipped so the line isn't cut off
                                     if isToday {
-                                        RoundedRectangle(cornerRadius: 4).strokeBorder(.blue, lineWidth: 3)
+                                        RoundedRectangle(cornerRadius: 4).strokeBorder(.green, lineWidth: 3)
                                     }
                                 }
-                                .opacity(canPick ? 1 : 0.3) // greyed out if you can't pick it
+                                .opacity(canPick ? 1 : 0.5) // greyed out if you can't pick it
                                 .onTapGesture {
                                     if canPick { selectedDate = day }
                                 }
