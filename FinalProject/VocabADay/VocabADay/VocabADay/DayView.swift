@@ -16,7 +16,7 @@ struct DayView: View {
 //    let word = "Halcyon" // It's hardcoded only for now. I'll fix it later. I promise
 //    let meaning = "Peaceful, calm, or tranquil (often used to describe quiet, golden moments of respite)."
     
-    var dayWrod: Word { document.wordFor(date: date) } // Asks for the vocab associated with this date. asks the document every time the view draws
+    var dayWord: Word { document.wordFor(date: date) } // Asks for the vocab associated with this date. asks the document every time the view draws
     
     
     @State private var selectedItem: PhotosPickerItem? // not a picture yet. Just a reference to a photo in the library.
@@ -32,9 +32,9 @@ struct DayView: View {
         // https://developer.apple.com/documentation/swiftui/scrollview
         ScrollView {
             VStack(spacing: 12) { // spacing = gap between each item
-                WordHeader(word: todayWord) // word, pronunciation, meaning, where it comes from
+                WordHeader(word: dayWord) // word, pronunciation, meaning, where it comes from
 
-                Text("\(dayWrod.photoHint)") // what to take a picture of today
+                Text("\(dayWord.photoHint)") // what to take a picture of today
                     .font(.footnote)
                     .italic()
 

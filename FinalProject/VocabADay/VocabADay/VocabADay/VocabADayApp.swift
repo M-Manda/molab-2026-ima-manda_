@@ -13,18 +13,11 @@ struct VocabADayApp: App {
     
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(document) // environment = Places an observable object in the view’s environment. Every view inside can now read it with @Environment
+            NavigationStack { // needed so Edit and the map icon can open new screens
+                CalendarView()
+            }
+            .environment(document) // environment = Places an observable object in the view’s environment. Every view inside can now read it with @Environment
         }
-    }
-}
-
-struct ContentView: View {
-    var body: some View {
-        NavigationStack { // needed so Edit and the map icon can open new screens
-            CalendarView()
-        }
-        .environment(document)
     }
 }
 
