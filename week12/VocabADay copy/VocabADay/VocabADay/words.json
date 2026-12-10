@@ -1,0 +1,1563 @@
+{
+  "version": 1,
+  "categories": [
+    "light",
+    "mood",
+    "animals",
+    "city",
+    "nature",
+    "color"
+  ],
+  "words": [
+    {
+      "id": 1,
+      "word": "crepuscular",
+      "partOfSpeech": "adjective",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/krəˈpʌskjələr/",
+        "sayIt": "kruh-PUS-kyuh-ler"
+      },
+      "meaning": "Relating to twilight; also describes animals that are most active at dawn and dusk.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'crepusculum', meaning twilight. Romans thought of dusk as a 'dim' or 'doubtful' time, since it was neither day nor night. Cats, rabbits and deer are crepuscular, so the word fits both the light and the animals out in it."
+      },
+      "photoHint": "Catch the sky in the 20 minutes just after sunset or just before sunrise."
+    },
+    {
+      "id": 2,
+      "word": "gloaming",
+      "partOfSpeech": "noun",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/ˈɡloʊmɪŋ/",
+        "sayIt": "GLOH-ming"
+      },
+      "meaning": "Twilight; the soft, fading light of evening.",
+      "origin": {
+        "language": "Old English / Scots",
+        "country": "England and Scotland",
+        "story": "From Old English 'glōm', related to 'glow'. It nearly disappeared from everyday English but survived in Scottish songs and poems, which brought it back into fashion."
+      },
+      "photoHint": "A street or park as the light fades but before the streetlights win."
+    },
+    {
+      "id": 3,
+      "word": "chiaroscuro",
+      "partOfSpeech": "noun",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/kiˌɑːrəˈskʊroʊ/",
+        "sayIt": "kee-AR-uh-SKOOR-oh"
+      },
+      "meaning": "The treatment of light and shade in art or photography, especially strong contrast between bright and dark areas.",
+      "origin": {
+        "language": "Italian",
+        "country": "Italy",
+        "story": "Literally 'light-dark': 'chiaro' (clear, bright) + 'oscuro' (dark). Renaissance painters like Caravaggio made it famous by painting figures that seem to glow out of deep shadow."
+      },
+      "photoHint": "Something lit by a single strong light with deep shadow around it."
+    },
+    {
+      "id": 4,
+      "word": "luminous",
+      "partOfSpeech": "adjective",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/ˈluːmɪnəs/",
+        "sayIt": "LOO-mih-nus"
+      },
+      "meaning": "Giving off light; bright or shining, especially in the dark.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'lumen', meaning light. The same root gives us 'illuminate' and 'lumen', the unit printed on light bulb boxes."
+      },
+      "photoHint": "A glowing sign, lantern, or window at night."
+    },
+    {
+      "id": 5,
+      "word": "diffuse",
+      "partOfSpeech": "adjective",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/dɪˈfjuːs/",
+        "sayIt": "dih-FYOOS"
+      },
+      "meaning": "Spread out over a large area rather than concentrated; (of light) soft and even, without harsh shadows.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'diffundere', 'to pour out in different directions'. Think of light poured through a cloud like water through a sieve."
+      },
+      "photoHint": "A scene on an overcast day where nothing casts a sharp shadow."
+    },
+    {
+      "id": 6,
+      "word": "penumbra",
+      "partOfSpeech": "noun",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/pəˈnʌmbrə/",
+        "sayIt": "puh-NUM-bruh"
+      },
+      "meaning": "The partially shaded outer part of a shadow, between full shadow and full light.",
+      "origin": {
+        "language": "Modern Latin",
+        "country": "Germany (coined by an astronomer)",
+        "story": "Coined around 1604 by the astronomer Johannes Kepler from Latin 'paene' (almost) + 'umbra' (shadow). He needed a word for the fuzzy edge of shadows during eclipses: 'almost-shadow'."
+      },
+      "photoHint": "Look closely at the soft, blurry edge of a shadow."
+    },
+    {
+      "id": 7,
+      "word": "iridescent",
+      "partOfSpeech": "adjective",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/ˌɪrɪˈdɛsənt/",
+        "sayIt": "eer-ih-DESS-ent"
+      },
+      "meaning": "Showing bright colors that seem to change when seen from different angles.",
+      "origin": {
+        "language": "Greek, via Latin",
+        "country": "Ancient Greece",
+        "story": "From 'Iris', the Greek goddess of the rainbow, who carried messages between the gods and humans along a rainbow bridge."
+      },
+      "photoHint": "Oil on a puddle, soap bubbles, a pigeon's neck, or a CD."
+    },
+    {
+      "id": 8,
+      "word": "gossamer",
+      "partOfSpeech": "noun / adjective",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/ˈɡɑːsəmər/",
+        "sayIt": "GOSS-uh-mer"
+      },
+      "meaning": "A fine, filmy substance made of cobwebs; (as an adjective) very light, thin, and delicate.",
+      "origin": {
+        "language": "Middle English",
+        "country": "England",
+        "story": "Probably from 'goose summer', an old name for the warm days of late autumn when geese were eaten. That's also the season when fine spider threads float through the air and catch the light."
+      },
+      "photoHint": "A spider web catching the light, or a sheer curtain in a window."
+    },
+    {
+      "id": 9,
+      "word": "murky",
+      "partOfSpeech": "adjective",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/ˈmɜːrki/",
+        "sayIt": "MUR-kee"
+      },
+      "meaning": "Dark and gloomy, especially because of thick mist; (of water) dirty and hard to see through.",
+      "origin": {
+        "language": "Old Norse",
+        "country": "Scandinavia",
+        "story": "From Old Norse 'myrkr', meaning darkness, brought to England by the Vikings."
+      },
+      "photoHint": "A foggy street, or a pond you can't see the bottom of."
+    },
+    {
+      "id": 10,
+      "word": "sepulchral",
+      "partOfSpeech": "adjective",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/səˈpʌlkrəl/",
+        "sayIt": "suh-PUL-krul"
+      },
+      "meaning": "Gloomy and dismal, like a tomb; relating to a tomb or burial.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'sepulcrum', meaning tomb, from 'sepelire', to bury. Writers began borrowing it for anything dim and echoing: a sepulchral hallway, a sepulchral voice."
+      },
+      "photoHint": "A dim underpass, a stairwell, or an empty tunnel."
+    },
+    {
+      "id": 11,
+      "word": "halation",
+      "partOfSpeech": "noun",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/heɪˈleɪʃən/",
+        "sayIt": "hay-LAY-shun"
+      },
+      "meaning": "The spreading of light beyond its proper edges in a photograph, creating a glowing halo around bright areas.",
+      "origin": {
+        "language": "English (from Greek, via Latin)",
+        "country": "England",
+        "story": "Formed in the 1800s from 'halo', which comes from Greek 'halōs', the circular threshing floor where oxen walked in a ring. Early photographers used it for the glowing rings around bright spots on their plates."
+      },
+      "photoHint": "Streetlights or car lights glowing at night, especially in mist."
+    },
+    {
+      "id": 12,
+      "word": "petrichor",
+      "partOfSpeech": "noun",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/ˈpɛtrɪkɔːr/",
+        "sayIt": "PET-rih-kor"
+      },
+      "meaning": "A pleasant smell that often comes with the first rain after a period of warm, dry weather.",
+      "origin": {
+        "language": "English (from Greek)",
+        "country": "Australia",
+        "story": "Invented in 1964 by two Australian scientists, Isabel Bear and Richard Thomas. They combined Greek 'petra' (stone) with 'ichor', the golden fluid said to flow in the veins of the gods: the 'blood of stones'."
+      },
+      "photoHint": "A challenge: wet pavement, raindrops on leaves, or the first drops on dry ground."
+    },
+    {
+      "id": 13,
+      "word": "wistful",
+      "partOfSpeech": "adjective",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ˈwɪstfəl/",
+        "sayIt": "WIST-ful"
+      },
+      "meaning": "Having or showing a feeling of vague or sad longing.",
+      "origin": {
+        "language": "English",
+        "country": "England",
+        "story": "Probably from the old word 'wistly' (intently), mixed up with 'wishful'. A wistful look is an intent gaze at something you wish for."
+      },
+      "photoHint": "An empty swing, a window seat, a boat tied up on a gray day."
+    },
+    {
+      "id": 14,
+      "word": "melancholy",
+      "partOfSpeech": "noun / adjective",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ˈmɛlənkɑːli/",
+        "sayIt": "MEL-un-kol-ee"
+      },
+      "meaning": "A deep, lasting sadness, often without an obvious cause; (as an adjective) sad and thoughtful.",
+      "origin": {
+        "language": "Greek",
+        "country": "Ancient Greece",
+        "story": "From Greek 'melas' (black) + 'kholē' (bile). Ancient doctors believed sadness came from having too much 'black bile' in the body."
+      },
+      "photoHint": "Rain on a window, a single bench, wilted flowers."
+    },
+    {
+      "id": 15,
+      "word": "serene",
+      "partOfSpeech": "adjective",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/səˈriːn/",
+        "sayIt": "suh-REEN"
+      },
+      "meaning": "Calm, peaceful, and untroubled.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'serenus', which first described a clear, cloudless sky. A calm mind was imagined as a sky with no storms."
+      },
+      "photoHint": "Still water, a quiet garden, an empty early-morning street."
+    },
+    {
+      "id": 16,
+      "word": "desolate",
+      "partOfSpeech": "adjective",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ˈdɛsələt/",
+        "sayIt": "DESS-uh-lit"
+      },
+      "meaning": "(Of a place) empty and bleak, with no people; (of a person) very unhappy and alone.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'desolare', 'to leave alone': 'de-' (thoroughly) + 'solus' (alone), the same root as 'solo' and 'solitude'."
+      },
+      "photoHint": "An empty parking lot, a closed shop, a deserted platform."
+    },
+    {
+      "id": 17,
+      "word": "ebullient",
+      "partOfSpeech": "adjective",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ɪˈbʊliənt/",
+        "sayIt": "ih-BUL-ee-ent"
+      },
+      "meaning": "Cheerful and full of energy.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'ebullire', 'to bubble out', from 'bullire', to boil. An ebullient person is so happy they are bubbling over."
+      },
+      "photoHint": "Kids playing, a dog mid-zoomies, a fountain splashing."
+    },
+    {
+      "id": 18,
+      "word": "halcyon",
+      "partOfSpeech": "adjective",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ˈhælsiən/",
+        "sayIt": "HAL-see-un"
+      },
+      "meaning": "Denoting a past time that was idyllically happy and peaceful.",
+      "origin": {
+        "language": "Greek, via Latin",
+        "country": "Ancient Greece",
+        "story": "In Greek myth, Alcyone threw herself into the sea when her husband drowned, and the gods turned them both into kingfishers ('halcyons'). Her father, god of the winds, calmed the sea every winter so she could nest. Those calm days were the 'halcyon days'."
+      },
+      "photoHint": "A sunny, peaceful scene that feels like a happy memory."
+    },
+    {
+      "id": 19,
+      "word": "liminal",
+      "partOfSpeech": "adjective",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ˈlɪmɪnəl/",
+        "sayIt": "LIM-ih-nul"
+      },
+      "meaning": "Relating to a transitional stage; occupying a position at, or on both sides of, a boundary or threshold.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'limen', meaning threshold, the strip under a doorway. Being 'liminal' means standing in the doorway between one thing and the next."
+      },
+      "photoHint": "Doorways, stairwells, hallways, an empty mall at closing time."
+    },
+    {
+      "id": 20,
+      "word": "ephemeral",
+      "partOfSpeech": "adjective",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ɪˈfɛmərəl/",
+        "sayIt": "ih-FEM-er-ul"
+      },
+      "meaning": "Lasting for a very short time.",
+      "origin": {
+        "language": "Greek",
+        "country": "Ancient Greece",
+        "story": "From Greek 'ephēmeros', 'lasting only a day': 'epi' (on) + 'hēmera' (day). Mayflies, which live about a day as adults, belong to the order Ephemeroptera."
+      },
+      "photoHint": "A bubble, a puddle reflection, frost, a sunset, chalk drawings."
+    },
+    {
+      "id": 21,
+      "word": "forlorn",
+      "partOfSpeech": "adjective",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/fərˈlɔːrn/",
+        "sayIt": "fer-LORN"
+      },
+      "meaning": "Pitifully sad and lonely; (of a place) abandoned or neglected.",
+      "origin": {
+        "language": "Old English",
+        "country": "England",
+        "story": "From Old English 'forloren', meaning 'lost' or 'abandoned', related to German 'verloren'. A 'forlorn hope' was originally a band of soldiers sent ahead on a near-hopeless mission."
+      },
+      "photoHint": "A lost glove, an abandoned bike, a lone shoe on the sidewalk."
+    },
+    {
+      "id": 22,
+      "word": "convivial",
+      "partOfSpeech": "adjective",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/kənˈvɪviəl/",
+        "sayIt": "kun-VIV-ee-ul"
+      },
+      "meaning": "(Of an atmosphere or event) friendly, lively, and enjoyable; (of a person) cheerful and sociable.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'convivium', a feast: 'con-' (together) + 'vivere' (to live). To the Romans, eating together was literally 'living together'."
+      },
+      "photoHint": "A busy café, friends sharing food, a lively market."
+    },
+    {
+      "id": 23,
+      "word": "hygge",
+      "partOfSpeech": "noun",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ˈhjuːɡə/",
+        "sayIt": "HYOO-guh"
+      },
+      "meaning": "A quality of cosiness and comfortable conviviality that creates a feeling of contentment, seen as typical of Danish culture.",
+      "origin": {
+        "language": "Danish (from Norwegian)",
+        "country": "Denmark",
+        "story": "Comes from an old Norwegian word meaning 'well-being'. Danes made it part of their national identity: candles, blankets, warm drinks, and friends during long, dark winters."
+      },
+      "photoHint": "Candles, a warm drink, blankets, a softly lit room."
+    },
+    {
+      "id": 24,
+      "word": "sonder",
+      "partOfSpeech": "noun",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ˈsɑːndər/",
+        "sayIt": "SON-der"
+      },
+      "meaning": "The realization that each passer-by has a life as vivid and complex as your own.",
+      "origin": {
+        "language": "English (invented word)",
+        "country": "United States",
+        "story": "Coined around 2012 by writer John Koenig for his project 'The Dictionary of Obscure Sorrows', which invents words for feelings that had no name. It isn't in standard dictionaries yet, but it spread widely online.",
+        "note": "Not in the Oxford dictionary; definition is the coiner's."
+      },
+      "photoHint": "Crowds from far away, lit apartment windows at night, backs of people. No faces."
+    },
+    {
+      "id": 25,
+      "word": "plumage",
+      "partOfSpeech": "noun",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/ˈpluːmɪdʒ/",
+        "sayIt": "PLOO-mij"
+      },
+      "meaning": "A bird's feathers, taken all together.",
+      "origin": {
+        "language": "Old French",
+        "country": "France",
+        "story": "From Old French 'plume', feather (from Latin 'pluma'). That's also why a feather pen is a 'plume' and a trail of smoke is a 'plume': it looks like a feather."
+      },
+      "photoHint": "Get close to any bird and capture the pattern of its feathers."
+    },
+    {
+      "id": 26,
+      "word": "murmuration",
+      "partOfSpeech": "noun",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/ˌmɜːrmjʊˈreɪʃən/",
+        "sayIt": "mur-myoo-RAY-shun"
+      },
+      "meaning": "A large flock of starlings that swoops and swirls together in the sky; also, a murmuring sound.",
+      "origin": {
+        "language": "Latin, via Old French",
+        "country": "France / England",
+        "story": "From Latin 'murmurare', to murmur. The name likely comes from the soft rushing sound of thousands of wings turning at once. Medieval English invented fun group names like this, alongside 'a parliament of owls'."
+      },
+      "photoHint": "Any flock of birds moving together across the sky."
+    },
+    {
+      "id": 27,
+      "word": "corvid",
+      "partOfSpeech": "noun",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/ˈkɔːrvɪd/",
+        "sayIt": "KOR-vid"
+      },
+      "meaning": "A bird of the crow family, which includes crows, ravens, rooks, jackdaws, jays, and magpies.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'corvus', meaning raven. Corvids are among the smartest animals: crows can recognize human faces and remember people who were kind or mean to them."
+      },
+      "photoHint": "A crow, magpie, or jay in a park or on a rooftop."
+    },
+    {
+      "id": 28,
+      "word": "feral",
+      "partOfSpeech": "adjective",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/ˈfɛrəl/",
+        "sayIt": "FAIR-ul"
+      },
+      "meaning": "(Of an animal) in a wild state, especially after escaping from captivity or domestication.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'fera', a wild animal. City pigeons are actually feral: their ancestors were domestic rock doves kept by people."
+      },
+      "photoHint": "Street cats or city pigeons living on their own."
+    },
+    {
+      "id": 29,
+      "word": "scurry",
+      "partOfSpeech": "verb",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/ˈskɜːri/",
+        "sayIt": "SKUR-ee"
+      },
+      "meaning": "To move hurriedly with short, quick steps.",
+      "origin": {
+        "language": "English",
+        "country": "England",
+        "story": "Shortened from 'hurry-scurry', a playful rhyming phrase like 'helter-skelter'. People liked the second half so much it became its own word."
+      },
+      "photoHint": "A squirrel mid-dash, pigeons rushing for crumbs, people hurrying in the rain."
+    },
+    {
+      "id": 30,
+      "word": "preen",
+      "partOfSpeech": "verb",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/priːn/",
+        "sayIt": "PREEN"
+      },
+      "meaning": "(Of a bird) to tidy and clean its feathers with its beak; (of a person) to make oneself look neat, often with self-satisfaction.",
+      "origin": {
+        "language": "Middle English",
+        "country": "England",
+        "story": "Probably a blend of an old word for 'prune' (to trim) and 'prene' (to pierce, like a pin). A preening bird looks like it's carefully pinning every feather into place."
+      },
+      "photoHint": "A bird with its beak tucked into its feathers."
+    },
+    {
+      "id": 31,
+      "word": "avian",
+      "partOfSpeech": "adjective",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/ˈeɪviən/",
+        "sayIt": "AY-vee-un"
+      },
+      "meaning": "Relating to birds.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'avis', bird. The same root gives 'aviation': early flight pioneers saw themselves as copying birds."
+      },
+      "photoHint": "Any bird-related scene: a nest, a feeder, footprints, a birdhouse."
+    },
+    {
+      "id": 32,
+      "word": "arachnid",
+      "partOfSpeech": "noun",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/əˈræknɪd/",
+        "sayIt": "uh-RAK-nid"
+      },
+      "meaning": "An eight-legged creature of the class that includes spiders, scorpions, mites, and ticks.",
+      "origin": {
+        "language": "Greek",
+        "country": "Ancient Greece",
+        "story": "Named after Arachne, a weaver in Greek myth who challenged the goddess Athena to a weaving contest and won. Athena, furious, turned her into a spider so she could weave forever."
+      },
+      "photoHint": "A spider on its web (no need to get too close)."
+    },
+    {
+      "id": 33,
+      "word": "brindle",
+      "partOfSpeech": "adjective / noun",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/ˈbrɪndəl/",
+        "sayIt": "BRIN-dul"
+      },
+      "meaning": "(Of an animal's coat) brownish or tawny with streaks of another color.",
+      "origin": {
+        "language": "Middle English (likely Norse roots)",
+        "country": "England / Scandinavia",
+        "story": "From 'brinded', probably linked to 'brand', a burning stick. The dark streaks looked like scorch marks."
+      },
+      "photoHint": "A dog or cat with tiger-like stripes in its coat."
+    },
+    {
+      "id": 34,
+      "word": "loaf",
+      "partOfSpeech": "verb / noun",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/loʊf/",
+        "sayIt": "LOHF"
+      },
+      "meaning": "(Verb) to idle one's time away; informally, a cat sitting with its paws and tail tucked under, shaped like a loaf of bread.",
+      "origin": {
+        "language": "English (American)",
+        "country": "United States",
+        "story": "The verb probably came from 'loafer', an 1830s American word for an idler, possibly from German 'Landläufer' (vagabond). The cat meaning was invented by internet cat lovers.",
+        "note": "The 'cat loaf' sense is informal and not in the Oxford dictionary."
+      },
+      "photoHint": "A cat loafing on a step, a wall, or a windowsill."
+    },
+    {
+      "id": 35,
+      "word": "façade",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/fəˈsɑːd/",
+        "sayIt": "fuh-SAHD"
+      },
+      "meaning": "The principal front of a building, facing a street; also, a deceptive outward appearance.",
+      "origin": {
+        "language": "French, from Italian",
+        "country": "France / Italy",
+        "story": "From Italian 'facciata', from 'faccia', face. A building's façade is its face, which is why we also use it for someone 'putting on a face' to hide their true feelings."
+      },
+      "photoHint": "The front of an interesting building, straight on."
+    },
+    {
+      "id": 36,
+      "word": "bollard",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/ˈbɑːlərd/",
+        "sayIt": "BOL-erd"
+      },
+      "meaning": "A short, thick post used to keep vehicles out of an area; also a post on a ship or quay for tying ropes.",
+      "origin": {
+        "language": "English",
+        "country": "England",
+        "story": "Probably from 'bole', a tree trunk. Bollards started on docks, where sailors tied ships to them. Some old London bollards are actually repurposed cannons stuck muzzle-down in the ground."
+      },
+      "photoHint": "A row of posts along a sidewalk or plaza."
+    },
+    {
+      "id": 37,
+      "word": "cornice",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/ˈkɔːrnɪs/",
+        "sayIt": "KOR-niss"
+      },
+      "meaning": "An ornamental molding around the top of a building or a room's wall, just below the roof or ceiling.",
+      "origin": {
+        "language": "Italian",
+        "country": "Italy",
+        "story": "From Italian 'cornice', possibly from Greek 'korōnis', a curved finishing stroke. A cornice is the building's 'finishing touch' at the top."
+      },
+      "photoHint": "Look up! The decorative ledge running along the top of an old building."
+    },
+    {
+      "id": 38,
+      "word": "palimpsest",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/ˈpælɪmpsɛst/",
+        "sayIt": "PAL-imp-sest"
+      },
+      "meaning": "A manuscript page that has been scraped and written over, with traces of the old writing still visible; something that has many layers of history.",
+      "origin": {
+        "language": "Greek",
+        "country": "Ancient Greece",
+        "story": "From Greek 'palin' (again) + 'psēstos' (scraped). Parchment was expensive, so monks scraped off old texts to reuse the page. Scientists have since recovered lost works of Archimedes hidden underneath a prayer book."
+      },
+      "photoHint": "A wall with layers of old posters, paint, or graffiti showing through."
+    },
+    {
+      "id": 39,
+      "word": "patina",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/pəˈtiːnə/",
+        "sayIt": "puh-TEE-nuh"
+      },
+      "meaning": "A green or brown film on bronze or copper produced by age; a sheen on a surface from age and use.",
+      "origin": {
+        "language": "Italian, from Latin",
+        "country": "Italy",
+        "story": "From Latin 'patina', a shallow dish. Old dishes developed a crust over time, and the name moved from the dish to the crust."
+      },
+      "photoHint": "A shiny worn door handle, an old statue, a well-used bench."
+    },
+    {
+      "id": 40,
+      "word": "thoroughfare",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/ˈθɜːroʊfɛr/",
+        "sayIt": "THUR-oh-fair"
+      },
+      "meaning": "A road or path forming a route between two places, especially a main road.",
+      "origin": {
+        "language": "Old English",
+        "country": "England",
+        "story": "From 'thorough' (an old form of 'through') + 'fare' (a journey, as in 'farewell'). A thoroughfare is simply a 'through-journey'."
+      },
+      "photoHint": "A busy main street, ideally with motion blur."
+    },
+    {
+      "id": 41,
+      "word": "arcade",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/ɑːrˈkeɪd/",
+        "sayIt": "ar-KAYD"
+      },
+      "meaning": "A covered passage with arches along one or both sides; a covered walk lined with shops.",
+      "origin": {
+        "language": "French, from Italian",
+        "country": "Italy / France",
+        "story": "From Italian 'arcata', from Latin 'arcus', a bow or arch. Video game arcades got their name because the first ones were in shopping arcades."
+      },
+      "photoHint": "A row of arches, or a covered shopping passage."
+    },
+    {
+      "id": 42,
+      "word": "verdigris",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/ˈvɜːrdɪɡriːs/",
+        "sayIt": "VUR-dih-grees"
+      },
+      "meaning": "A bright bluish-green crust that forms on copper or brass when it corrodes.",
+      "origin": {
+        "language": "Old French",
+        "country": "France",
+        "story": "From Old French 'vert de Grece', 'green of Greece', possibly because the pigment was imported from Greece. The Statue of Liberty was originally shiny copper-brown; verdigris turned her green."
+      },
+      "photoHint": "Green crust on an old statue, roof, plaque, or pipe."
+    },
+    {
+      "id": 43,
+      "word": "flâneur",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/flɑːˈnɜːr/",
+        "sayIt": "flah-NUR"
+      },
+      "meaning": "A person who walks around a city without hurry, observing society.",
+      "origin": {
+        "language": "French",
+        "country": "France",
+        "story": "From French 'flâner', to stroll or saunter. In 1800s Paris, the flâneur was a celebrated figure, the poet Baudelaire among them. Some fashionable flâneurs were said to walk pet turtles on leashes to set their pace."
+      },
+      "photoHint": "A photo from your wander today: anything that made you stop and look."
+    },
+    {
+      "id": 44,
+      "word": "lichen",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/ˈlaɪkən/",
+        "sayIt": "LY-ken"
+      },
+      "meaning": "A simple slow-growing organism formed by a fungus living together with algae, typically making crusty patches on rocks, walls, and trees.",
+      "origin": {
+        "language": "Greek, via Latin",
+        "country": "Ancient Greece",
+        "story": "From Greek 'leichēn', related to 'leichein', to lick. It seems to 'lick' its way slowly over stones. A lichen is actually two living things working as a team."
+      },
+      "photoHint": "Pale green or orange crusty patches on a wall, rock, or tree bark."
+    },
+    {
+      "id": 45,
+      "word": "canopy",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/ˈkænəpi/",
+        "sayIt": "KAN-uh-pee"
+      },
+      "meaning": "The uppermost layer of branches and leaves in a forest; also a cloth covering hung over a bed or seat.",
+      "origin": {
+        "language": "Greek, via Latin",
+        "country": "Ancient Greece",
+        "story": "From Greek 'kōnōpeion', a bed with a mosquito net, from 'kōnōps', mosquito. So every leafy canopy is, by name, a giant mosquito net."
+      },
+      "photoHint": "Lie down or look straight up through the trees."
+    },
+    {
+      "id": 46,
+      "word": "gnarled",
+      "partOfSpeech": "adjective",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/nɑːrld/",
+        "sayIt": "NARLD"
+      },
+      "meaning": "Knobbly, rough, and twisted, especially with age.",
+      "origin": {
+        "language": "English",
+        "country": "England",
+        "story": "A variant of 'knurled', from 'knur', a knot in wood. Shakespeare helped popularize it: in 'Measure for Measure' he wrote of 'the unwedgeable and gnarled oak'."
+      },
+      "photoHint": "An old twisted tree trunk or root."
+    },
+    {
+      "id": 47,
+      "word": "dappled",
+      "partOfSpeech": "adjective",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/ˈdæpəld/",
+        "sayIt": "DAP-uld"
+      },
+      "meaning": "Marked with spots or rounded patches, especially of light and shade.",
+      "origin": {
+        "language": "Probably Old Norse",
+        "country": "Scandinavia",
+        "story": "Possibly from Old Norse 'depill', a spot. A 'dapple-gray' horse is one with darker spots on its coat."
+      },
+      "photoHint": "Sunlight coming through leaves onto the ground."
+    },
+    {
+      "id": 48,
+      "word": "verdant",
+      "partOfSpeech": "adjective",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/ˈvɜːrdənt/",
+        "sayIt": "VUR-dent"
+      },
+      "meaning": "(Of land) green with grass or other rich plant growth.",
+      "origin": {
+        "language": "Old French, from Latin",
+        "country": "France",
+        "story": "From Old French 'verdoyant', becoming green, from Latin 'viridis', green. It's a cousin of 'verdigris' and the color 'viridian'."
+      },
+      "photoHint": "A lush park, a mossy corner, an overgrown garden."
+    },
+    {
+      "id": 49,
+      "word": "rivulet",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/ˈrɪvjʊlət/",
+        "sayIt": "RIV-yuh-lit"
+      },
+      "meaning": "A very small stream; a trickle of liquid.",
+      "origin": {
+        "language": "Italian, from Latin",
+        "country": "Italy",
+        "story": "From Italian 'rivoletto', a little stream, from Latin 'rivus', stream. The same root gives 'rival': people living on opposite sides of a stream, competing for its water."
+      },
+      "photoHint": "Rainwater running along a curb, or drips down a window."
+    },
+    {
+      "id": 50,
+      "word": "detritus",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/dɪˈtraɪtəs/",
+        "sayIt": "dih-TRY-tus"
+      },
+      "meaning": "Waste or debris of any kind; loose matter such as fallen leaves and broken rock.",
+      "origin": {
+        "language": "Latin, via French",
+        "country": "France",
+        "story": "From Latin 'deterere', to wear away. Geologists first used it for rock worn down into gravel and sand."
+      },
+      "photoHint": "Fallen leaves, twigs, and seeds gathered in a gutter or corner."
+    },
+    {
+      "id": 51,
+      "word": "burgeon",
+      "partOfSpeech": "verb",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/ˈbɜːrdʒən/",
+        "sayIt": "BUR-jun"
+      },
+      "meaning": "To begin to grow or increase rapidly; to flourish. (Originally: to put out buds.)",
+      "origin": {
+        "language": "Old French",
+        "country": "France",
+        "story": "From Old French 'bourjon', a bud. In English it first meant a plant sprouting buds, and later anything growing fast, like a 'burgeoning city'."
+      },
+      "photoHint": "New buds, sprouts, or a plant pushing through a crack."
+    },
+    {
+      "id": 52,
+      "word": "sere",
+      "partOfSpeech": "adjective",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/sɪr/",
+        "sayIt": "SEER"
+      },
+      "meaning": "(Especially of plants) dry and withered.",
+      "origin": {
+        "language": "Old English",
+        "country": "England",
+        "story": "From Old English 'sēar', dry, the same root as 'sear' (to scorch). Macbeth says his life has 'fall'n into the sear, the yellow leaf'."
+      },
+      "photoHint": "Dry winter grass, a brown leaf, a dead flower head."
+    },
+    {
+      "id": 53,
+      "word": "frond",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/frɑːnd/",
+        "sayIt": "FROND"
+      },
+      "meaning": "The leaf or leaf-like part of a palm, fern, or similar plant.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'frons', a leaf. The botanist Carl Linnaeus helped make it a scientific term in the 1700s."
+      },
+      "photoHint": "A fern unrolling, or palm leaves against the sky."
+    },
+    {
+      "id": 54,
+      "word": "vermilion",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#E34234",
+      "pronunciation": {
+        "ipa": "/vərˈmɪljən/",
+        "sayIt": "ver-MIL-yun"
+      },
+      "meaning": "A brilliant red or scarlet color; a pigment of this color made from mercury sulfide.",
+      "origin": {
+        "language": "Old French, from Latin",
+        "country": "France",
+        "story": "From Latin 'vermiculus', 'little worm'. Before mineral pigments, red dyes were made from tiny insects that people thought were worms. The name stuck even after the pigment changed."
+      },
+      "photoHint": "A red door, temple gate, mailbox, or lantern."
+    },
+    {
+      "id": 55,
+      "word": "cerulean",
+      "partOfSpeech": "adjective / noun",
+      "category": "color",
+      "colorHex": "#007BA7",
+      "pronunciation": {
+        "ipa": "/səˈruːliən/",
+        "sayIt": "suh-ROO-lee-un"
+      },
+      "meaning": "Deep blue, like a clear sky.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'caeruleus', sky-blue, probably from 'caelum', sky or heaven. It's the color of heaven itself."
+      },
+      "photoHint": "A clear blue sky, or something painted sky-blue."
+    },
+    {
+      "id": 56,
+      "word": "ochre",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#CC7722",
+      "pronunciation": {
+        "ipa": "/ˈoʊkər/",
+        "sayIt": "OH-ker"
+      },
+      "meaning": "An earthy pigment containing iron oxide, ranging from light yellow to brown or red; a pale brownish-yellow color.",
+      "origin": {
+        "language": "Greek, via Latin and French",
+        "country": "Ancient Greece",
+        "story": "From Greek 'ōkhros', pale yellow. Ochre may be the oldest pigment humans ever used: it covers cave paintings tens of thousands of years old."
+      },
+      "photoHint": "Autumn leaves, old brick, clay, or mustard-yellow walls."
+    },
+    {
+      "id": 57,
+      "word": "chartreuse",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#DFFF00",
+      "pronunciation": {
+        "ipa": "/ʃɑːrˈtruːz/",
+        "sayIt": "shar-TROOZ"
+      },
+      "meaning": "A pale or bright yellowish-green color.",
+      "origin": {
+        "language": "French",
+        "country": "France",
+        "story": "Named after a liqueur made since the 1700s by Carthusian monks at the monastery of La Grande Chartreuse in the French Alps. Only a couple of monks know the secret recipe of 130 herbs."
+      },
+      "photoHint": "New spring leaves, a tennis ball, a high-vis vest."
+    },
+    {
+      "id": 58,
+      "word": "mauve",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#E0B0FF",
+      "pronunciation": {
+        "ipa": "/moʊv/",
+        "sayIt": "MOHV"
+      },
+      "meaning": "A pale purple color.",
+      "origin": {
+        "language": "French",
+        "country": "France / England",
+        "story": "French for the mallow flower. In 1856 an 18-year-old English chemist, William Perkin, accidentally made the first synthetic dye while trying to make a malaria medicine. His purple became so popular the 1860s were called 'the Mauve Decade'."
+      },
+      "photoHint": "Lilac flowers, a purple-pink sky at dusk."
+    },
+    {
+      "id": 59,
+      "word": "taupe",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#483C32",
+      "pronunciation": {
+        "ipa": "/toʊp/",
+        "sayIt": "TOHP"
+      },
+      "meaning": "A grey tinged with brown.",
+      "origin": {
+        "language": "French",
+        "country": "France",
+        "story": "French for 'mole', the little burrowing animal, named after the color of its velvety fur."
+      },
+      "photoHint": "Stone, a coat, sand, or a mushroom cap."
+    },
+    {
+      "id": 60,
+      "word": "sepia",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#704214",
+      "pronunciation": {
+        "ipa": "/ˈsiːpiə/",
+        "sayIt": "SEE-pee-uh"
+      },
+      "meaning": "A reddish-brown color associated with early photographs; a brown pigment originally made from cuttlefish ink.",
+      "origin": {
+        "language": "Greek, via Latin",
+        "country": "Ancient Greece",
+        "story": "Greek for 'cuttlefish'. Artists used the creature's ink to draw. Old photos look brown because they were toned with sepia to help them last."
+      },
+      "photoHint": "Use a warm brown filter, or find old wood and photos."
+    },
+    {
+      "id": 61,
+      "word": "indigo",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#4B0082",
+      "pronunciation": {
+        "ipa": "/ˈɪndɪɡoʊ/",
+        "sayIt": "IN-dih-goh"
+      },
+      "meaning": "A dark blue-violet color; a dye of this color obtained from a plant.",
+      "origin": {
+        "language": "Greek, via Spanish/Portuguese",
+        "country": "India",
+        "story": "From Greek 'indikon', 'from India', where the dye plant was grown. Isaac Newton added indigo to the rainbow partly because he wanted seven colors, like the seven musical notes."
+      },
+      "photoHint": "Denim jeans, the night sky just after dusk."
+    },
+    {
+      "id": 62,
+      "word": "cobalt",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#0047AB",
+      "pronunciation": {
+        "ipa": "/ˈkoʊbɔːlt/",
+        "sayIt": "KOH-bawlt"
+      },
+      "meaning": "A deep blue color; a hard silvery-white metal used to make blue pigments.",
+      "origin": {
+        "language": "German",
+        "country": "Germany",
+        "story": "From German 'Kobold', a goblin. Medieval miners blamed mischievous goblins for ore that looked valuable but released poisonous fumes when smelted."
+      },
+      "photoHint": "Blue tiles, blue-and-white porcelain, a bright blue door."
+    },
+    {
+      "id": 63,
+      "word": "celadon",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#ACE1AF",
+      "pronunciation": {
+        "ipa": "/ˈsɛlədɑːn/",
+        "sayIt": "SEL-uh-don"
+      },
+      "meaning": "A pale grey-green color; a type of pottery glaze of this color, first made in China.",
+      "origin": {
+        "language": "French",
+        "country": "France / China",
+        "story": "Possibly named after Céladon, a lovesick shepherd who wore pale green ribbons in a popular 1600s French novel. When the pale green Chinese pottery reached Europe, people named it after him."
+      },
+      "photoHint": "Pale green ceramics, sea glass, or sage leaves."
+    },
+    {
+      "id": 64,
+      "word": "ultramarine",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#120A8F",
+      "pronunciation": {
+        "ipa": "/ˌʌltrəməˈriːn/",
+        "sayIt": "ul-truh-muh-REEN"
+      },
+      "meaning": "A brilliant deep blue pigment, originally made from crushed lapis lazuli.",
+      "origin": {
+        "language": "Medieval Latin",
+        "country": "Afghanistan (stone) / Italy (name)",
+        "story": "From Latin 'ultramarinus', 'beyond the sea', because the lapis lazuli stone came from mines in Afghanistan. It once cost more than gold, so painters saved it for the Virgin Mary's robes."
+      },
+      "photoHint": "Deep blue water, a vivid blue wall or sign."
+    },
+    {
+      "id": 65,
+      "word": "russet",
+      "partOfSpeech": "adjective / noun",
+      "category": "color",
+      "colorHex": "#80461B",
+      "pronunciation": {
+        "ipa": "/ˈrʌsɪt/",
+        "sayIt": "RUSS-it"
+      },
+      "meaning": "A reddish-brown color; also a coarse homespun cloth and a variety of rough-skinned apple.",
+      "origin": {
+        "language": "Old French",
+        "country": "France",
+        "story": "From Old French 'rousset', from 'roux', red. Russet was originally a cheap reddish cloth worn by peasants, and the name later passed to apples and potatoes."
+      },
+      "photoHint": "Autumn leaves, a fox, a russet potato or apple."
+    },
+    {
+      "id": 66,
+      "word": "crimson",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#DC143C",
+      "pronunciation": {
+        "ipa": "/ˈkrɪmzən/",
+        "sayIt": "KRIM-zun"
+      },
+      "meaning": "A rich, deep red color tinged with purple.",
+      "origin": {
+        "language": "Arabic, via Spanish",
+        "country": "Middle East / Spain",
+        "story": "From Arabic 'qirmizī', from 'qirmiz', the kermes insect. Its crushed bodies made a precious red dye. Red is a bug color twice over: see 'vermilion'."
+      },
+      "photoHint": "Red berries, roses, autumn maple leaves."
+    },
+    {
+      "id": 67,
+      "word": "magenta",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#FF00FF",
+      "pronunciation": {
+        "ipa": "/məˈdʒɛntə/",
+        "sayIt": "muh-JEN-tuh"
+      },
+      "meaning": "A light mauvish-crimson color.",
+      "origin": {
+        "language": "Italian",
+        "country": "Italy",
+        "story": "Named after the Battle of Magenta (1859), fought near the town of Magenta in northern Italy. A new dye was introduced the same year and named to celebrate the victory."
+      },
+      "photoHint": "Bougainvillea, neon signs, or bright pink-purple flowers."
+    },
+    {
+      "id": 68,
+      "word": "puce",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#CC8899",
+      "pronunciation": {
+        "ipa": "/pjuːs/",
+        "sayIt": "PYOOS"
+      },
+      "meaning": "A dark red or purple-brown color.",
+      "origin": {
+        "language": "French",
+        "country": "France",
+        "story": "French for 'flea'! It became fashionable in the 1770s when Queen Marie Antoinette wore a dress in this shade, and King Louis XVI joked that it was 'the color of a flea'."
+      },
+      "photoHint": "Dried roses, plums, or dusty-purple fabric."
+    },
+    {
+      "id": 69,
+      "word": "viridian",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#40826D",
+      "pronunciation": {
+        "ipa": "/vɪˈrɪdiən/",
+        "sayIt": "vih-RID-ee-un"
+      },
+      "meaning": "A bluish-green pigment or color.",
+      "origin": {
+        "language": "Latin",
+        "country": "France (pigment) / Ancient Rome (word)",
+        "story": "From Latin 'viridis', green. The pigment was invented in Paris in the 1830s and became a favorite of painters like Van Gogh and Cézanne."
+      },
+      "photoHint": "Pine needles, deep green leaves, a bluish-green pond."
+    },
+    {
+      "id": 70,
+      "word": "lambent",
+      "partOfSpeech": "adjective",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/ˈlæmbənt/",
+        "sayIt": "LAM-bent"
+      },
+      "meaning": "(Of light or fire) glowing, gleaming, or flickering softly over a surface.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'lambere', to lick. Lambent light seems to lick gently across things, the way candle flames lick the air."
+      },
+      "photoHint": "Candlelight or firelight flickering on a wall or face."
+    },
+    {
+      "id": 71,
+      "word": "scintillate",
+      "partOfSpeech": "verb",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/ˈsɪntɪleɪt/",
+        "sayIt": "SIN-tih-layt"
+      },
+      "meaning": "To give off flashes of light; to sparkle or twinkle.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'scintilla', a spark. A 'scintillating' conversation is one so lively it seems to throw off sparks."
+      },
+      "photoHint": "Sun sparkling on water, glitter, frost, or a disco ball."
+    },
+    {
+      "id": 72,
+      "word": "incandescent",
+      "partOfSpeech": "adjective",
+      "category": "light",
+      "pronunciation": {
+        "ipa": "/ˌɪnkænˈdɛsənt/",
+        "sayIt": "in-kan-DESS-ent"
+      },
+      "meaning": "Giving off light as a result of being heated; full of strong emotion, or extremely bright and brilliant.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'incandescere', to begin to glow white, from 'candere', to shine. It's the same root as 'candle'. Old light bulbs are 'incandescent' because a wire inside glows from heat."
+      },
+      "photoHint": "A glowing old-style bulb, a hot stove coil, or a blazing sunset."
+    },
+    {
+      "id": 73,
+      "word": "nostalgia",
+      "partOfSpeech": "noun",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/nəˈstældʒə/",
+        "sayIt": "nuh-STAL-juh"
+      },
+      "meaning": "A sentimental longing or wistful affection for the past, especially a happy time or place.",
+      "origin": {
+        "language": "Greek (coined in Modern Latin)",
+        "country": "Switzerland",
+        "story": "Coined in 1688 by Johannes Hofer, a Swiss medical student, from Greek 'nostos' (homecoming) + 'algos' (pain). He used it for the severe homesickness of Swiss soldiers fighting far from home, which was then treated as a real disease."
+      },
+      "photoHint": "An old toy, a childhood snack, a faded storefront."
+    },
+    {
+      "id": 74,
+      "word": "reverie",
+      "partOfSpeech": "noun",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ˈrɛvəri/",
+        "sayIt": "REV-er-ee"
+      },
+      "meaning": "A state of being pleasantly lost in one's thoughts; a daydream.",
+      "origin": {
+        "language": "French",
+        "country": "France",
+        "story": "From French 'rêverie', from 'rêver', to dream. In Old French the word was closer to 'raving' or 'delirium', and it softened over time into a gentle daydream."
+      },
+      "photoHint": "Clouds drifting, a view out a window, someone gazing at the sea (from behind)."
+    },
+    {
+      "id": 75,
+      "word": "saudade",
+      "partOfSpeech": "noun",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/saʊˈdɑːdə/",
+        "sayIt": "sow-DAH-duh"
+      },
+      "meaning": "A deep, melancholic longing for someone or something absent and loved, often with the sense that it may never return.",
+      "origin": {
+        "language": "Portuguese",
+        "country": "Portugal",
+        "story": "From Latin 'solitas', solitude. It's often linked to the Age of Discovery, when Portuguese sailors left for years and their families waited by the sea. It's the heart of fado, Portugal's mournful folk music."
+      },
+      "photoHint": "An empty harbor, a train pulling away, an empty chair."
+    },
+    {
+      "id": 76,
+      "word": "wanderlust",
+      "partOfSpeech": "noun",
+      "category": "mood",
+      "pronunciation": {
+        "ipa": "/ˈwɑːndərlʌst/",
+        "sayIt": "WON-der-lust"
+      },
+      "meaning": "A strong desire to travel and wander the world.",
+      "origin": {
+        "language": "German",
+        "country": "Germany",
+        "story": "From German 'wandern' (to hike or roam) + 'Lust' (desire). German Romantics loved walking through forests and mountains, and English borrowed the word around 1900."
+      },
+      "photoHint": "A road leading out of frame, a map, a train platform, a distant horizon."
+    },
+    {
+      "id": 77,
+      "word": "skulk",
+      "partOfSpeech": "verb",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/skʌlk/",
+        "sayIt": "SKULK"
+      },
+      "meaning": "To keep out of sight or move about stealthily, often with a sinister or cowardly motive.",
+      "origin": {
+        "language": "Scandinavian",
+        "country": "Norway / Denmark",
+        "story": "From a Scandinavian word meaning to lurk (Norwegian 'skulka'). A group of foxes is called a 'skulk', which suits their sneaky reputation."
+      },
+      "photoHint": "A cat creeping low through grass or under a car."
+    },
+    {
+      "id": 78,
+      "word": "perch",
+      "partOfSpeech": "verb / noun",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/pɜːrtʃ/",
+        "sayIt": "PURCH"
+      },
+      "meaning": "(Of a bird) to land or rest on something; (noun) a branch, bar, or ledge where a bird rests.",
+      "origin": {
+        "language": "Old French, from Latin",
+        "country": "France",
+        "story": "From Old French 'perche', from Latin 'pertica', a pole. A perch was also an old unit for measuring land, based on the length of a measuring pole."
+      },
+      "photoHint": "A bird sitting on a wire, fence, or lamppost."
+    },
+    {
+      "id": 79,
+      "word": "waddle",
+      "partOfSpeech": "verb",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/ˈwɑːdəl/",
+        "sayIt": "WOD-ul"
+      },
+      "meaning": "To walk with short steps, swaying from side to side, like a duck.",
+      "origin": {
+        "language": "English",
+        "country": "England",
+        "story": "Probably from 'wade' plus '-le', an ending that means doing something again and again. A waddle is lots of tiny wades."
+      },
+      "photoHint": "Ducks, geese, or pigeons on the move."
+    },
+    {
+      "id": 80,
+      "word": "nocturnal",
+      "partOfSpeech": "adjective",
+      "category": "animals",
+      "pronunciation": {
+        "ipa": "/nɑːkˈtɜːrnəl/",
+        "sayIt": "nok-TUR-nul"
+      },
+      "meaning": "(Of an animal) active at night; done or happening at night.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'nocturnus', from 'nox', night. Chopin's piano 'nocturnes' share the root: music meant to sound like night."
+      },
+      "photoHint": "A cat's glowing eyes, moths at a streetlight, a bat at dusk."
+    },
+    {
+      "id": 81,
+      "word": "gargoyle",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/ˈɡɑːrɡɔɪl/",
+        "sayIt": "GAR-goyl"
+      },
+      "meaning": "A grotesque carved creature on a building, usually with a spout through its mouth to carry rainwater away from the wall.",
+      "origin": {
+        "language": "Old French",
+        "country": "France",
+        "story": "From Old French 'gargouille', throat, the same root as 'gargle' and 'gurgle'. Legend says St. Romanus defeated a dragon named La Gargouille near Rouen, and its head was mounted on a church, where it spat out rainwater ever after."
+      },
+      "photoHint": "A carved face, spout, or creature on an old building."
+    },
+    {
+      "id": 82,
+      "word": "alcove",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/ˈælkoʊv/",
+        "sayIt": "AL-kohv"
+      },
+      "meaning": "A recess in the wall of a room or building.",
+      "origin": {
+        "language": "Arabic, via Spanish and French",
+        "country": "Spain / Middle East",
+        "story": "From Arabic 'al-qubba', the vault or dome, via Spanish 'alcoba'. In Moorish Spain, an alcoba was a little arched nook for a bed."
+      },
+      "photoHint": "A nook in a wall, a niche with a statue, a cozy window seat."
+    },
+    {
+      "id": 83,
+      "word": "cul-de-sac",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/ˈkʌl də sæk/",
+        "sayIt": "KUL-duh-sak"
+      },
+      "meaning": "A street or passage closed at one end; a dead end.",
+      "origin": {
+        "language": "French",
+        "country": "France",
+        "story": "Literally 'bottom of the bag' in French. It was first a medical term for a body part shaped like a closed pouch. Funnily, French people today usually say 'impasse' instead."
+      },
+      "photoHint": "A dead-end street or alley."
+    },
+    {
+      "id": 84,
+      "word": "parapet",
+      "partOfSpeech": "noun",
+      "category": "city",
+      "pronunciation": {
+        "ipa": "/ˈpærəpɪt/",
+        "sayIt": "PAIR-uh-pit"
+      },
+      "meaning": "A low protective wall along the edge of a roof, bridge, or balcony.",
+      "origin": {
+        "language": "Italian",
+        "country": "Italy",
+        "story": "From Italian 'parapetto': 'parare' (to shield) + 'petto' (chest). It was a chest-high wall that protected soldiers on castle walls."
+      },
+      "photoHint": "The low wall along a bridge, rooftop, or balcony."
+    },
+    {
+      "id": 85,
+      "word": "zephyr",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/ˈzɛfər/",
+        "sayIt": "ZEF-er"
+      },
+      "meaning": "A soft, gentle breeze.",
+      "origin": {
+        "language": "Greek, via Latin",
+        "country": "Ancient Greece",
+        "story": "From Zephyros, the Greek god of the west wind. He was the gentlest of the wind gods and was said to bring the spring."
+      },
+      "photoHint": "A challenge: show a breeze with flags, leaves, hair, or laundry moving."
+    },
+    {
+      "id": 86,
+      "word": "tendril",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/ˈtɛndrəl/",
+        "sayIt": "TEN-drul"
+      },
+      "meaning": "A slender, thread-like part of a climbing plant that coils around things for support; a thin curl of hair.",
+      "origin": {
+        "language": "Probably Old French",
+        "country": "France",
+        "story": "Probably from Old French 'tendron', a young shoot, from 'tendre', tender. Tendrils can sense touch, curling around a support within minutes."
+      },
+      "photoHint": "A vine curling around a fence, pole, or railing."
+    },
+    {
+      "id": 87,
+      "word": "sylvan",
+      "partOfSpeech": "adjective",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/ˈsɪlvən/",
+        "sayIt": "SIL-vun"
+      },
+      "meaning": "Relating to or full of woods; pleasantly rural and leafy.",
+      "origin": {
+        "language": "Latin",
+        "country": "Ancient Rome (Italy)",
+        "story": "From Latin 'silva', a wood. Silvanus was the Roman god of forests, and the names Sylvia and Silvia mean 'of the forest'."
+      },
+      "photoHint": "A shady path under trees, a small wooded park."
+    },
+    {
+      "id": 88,
+      "word": "bramble",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "pronunciation": {
+        "ipa": "/ˈbræmbəl/",
+        "sayIt": "BRAM-bul"
+      },
+      "meaning": "A prickly, scrambling shrub of the rose family, especially the blackberry.",
+      "origin": {
+        "language": "Old English",
+        "country": "England",
+        "story": "From Old English 'brēmel', related to 'broom', the shrub. Bramble patches are full of thorns, but birds and small animals love them because they're safe hiding places."
+      },
+      "photoHint": "A tangle of thorny stems, ideally with berries."
+    },
+    {
+      "id": 89,
+      "word": "saffron",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#F4C430",
+      "pronunciation": {
+        "ipa": "/ˈsæfrən/",
+        "sayIt": "SAF-run"
+      },
+      "meaning": "An orange-yellow color; a spice made from the dried stigmas of a crocus flower.",
+      "origin": {
+        "language": "Arabic, via Old French",
+        "country": "Middle East / Persia",
+        "story": "From Arabic 'za'farān'. Each crocus flower gives only three tiny threads, picked by hand, which makes saffron one of the most expensive spices in the world. Buddhist monks' robes are often dyed this color."
+      },
+      "photoHint": "Orange-yellow flowers, monks' robes, a marigold, a golden dish."
+    },
+    {
+      "id": 90,
+      "word": "teal",
+      "partOfSpeech": "noun / adjective",
+      "category": "color",
+      "colorHex": "#008080",
+      "pronunciation": {
+        "ipa": "/tiːl/",
+        "sayIt": "TEEL"
+      },
+      "meaning": "A dark greenish-blue color.",
+      "origin": {
+        "language": "Middle English",
+        "country": "England",
+        "story": "Named after the teal, a small freshwater duck. Males have a stripe of this blue-green color across their eyes. Before it was a color, it was just a duck."
+      },
+      "photoHint": "A teal door, peacock feathers, a duck's head, or deep pool water."
+    }
+  ]
+}

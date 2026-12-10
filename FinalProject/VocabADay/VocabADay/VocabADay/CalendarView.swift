@@ -66,7 +66,7 @@ struct CalendarView: View {
             }
             
             // the word I learned that day (saved in DayEntry when the photo was saved)
-            if let entry = document.model.findEntry(date: selectedDate) {
+            if let entry {
                 Text(entry.word).font(.title2).bold()
             }
 

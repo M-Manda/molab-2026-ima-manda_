@@ -18,3 +18,33 @@ struct VocabADayApp: App {
         }
     }
 }
+
+struct ContentView: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                NavigationLink {
+                    TodayVocabView()
+                } label: {
+                    Text("Today's Vocab")
+                }
+                NavigationLink {
+                    CalendarView()
+                } label: {
+                    Text("Calendar")
+                }
+                NavigationLink {
+                    AllEntriesMapView()
+                } label: {
+                    Text("Map")
+                }
+            }
+            .navigationTitle("Vocab a Day")
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+        .environment(VocabDocument())
+}
