@@ -204,9 +204,6 @@ struct CameraPicker: UIViewControllerRepresentable { // lets SwiftUI show a UIKi
 //  Created by uurdmandakh munkhbayar on 2026.11.12.
 // MARK: - PhotoEditorView
 
-import SwiftUI
-import UIKit // for UIImage
-
 // The screen around the drawing canvas cancel done buttons
 struct PhotoEditorView: View { // View = this struct conforms to the SwiftUI View protocol
     @Environment(VocabDocument.self) var document // Gets the shared VocabDocument from the SwiftUI environment

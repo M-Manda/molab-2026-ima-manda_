@@ -28,80 +28,45 @@ struct Location: Identifiable, Codable, Equatable {
 // from molab-itp/09-Location  LocationManager.swift
 
 class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
-  
-  private let locationManager = CLLocationManager()
-  @Published var locationStatus: CLAuthorizationStatus?
-  @Published var lastLocation: CLLocation?
-  @Published var region:MKCoordinateRegion
-  @Published var delta: Double
-  var regionInited = false
-  
-  override init() {
-    delta = 0.001
-    region = MKCoordinateRegion()
-    super.init()
-    locationManager.delegate = self
-    locationManager.desiredAccuracy = kCLLocationAccuracyBest
-    locationManager.requestWhenInUseAuthorization()
-    locationManager.startUpdatingLocation()
-  }
-  
-  var userLatitude: String {
-    return "\(lastLocation?.coordinate.latitude ?? 0)"
-  }
-  
-  var userLongitude: String {
-    return "\(lastLocation?.coordinate.longitude ?? 0)"
-  }
 
-  var centerLatitude: String {
-    return String(format: "%+.6f", region.center.latitude)
-    // return "\(region.center.latitude)"
-  }
-  
-  var centerLongitude: String {
-    return String(format: "%+.6f", region.center.longitude)
-    // return "\(region.center.longitude)"
-  }
+    private let locationManager = CLLocationManager()
+    @Published var locationStatus: CLAuthorizationStatus? // permission state, for the console print
+    @Published var lastLocation: CLLocation?              // newest location. Camera photos use this
 
-  var statusString: String {
-    guard let status = locationStatus else {
-      return "unknown"
+    override init() {
+        super.init()
+        locationManager.delegate = self
+        locationManager.desiredAccuracy = kCLLocationAccuracyBest
+        locationManager.requestWhenInUseAuthorization() // permission popup the first time
+        locationManager.startUpdatingLocation()
     }
-    switch status {
-    case .notDetermined: return "notDetermined"
-    case .authorizedWhenInUse: return "authorizedWhenInUse"
-    case .authorizedAlways: return "authorizedAlways"
-    case .restricted: return "restricted"
-    case .denied: return "denied"
-    default: return "unknown"
+
+    // turns the permission state into readable text for the console
+    var statusString: String {
+        guard let status = locationStatus else {
+            return "unknown"
+        }
+        switch status {
+        case .notDetermined: return "notDetermined"
+        case .authorizedWhenInUse: return "authorizedWhenInUse"
+        case .authorizedAlways: return "authorizedAlways"
+        case .restricted: return "restricted"
+        case .denied: return "denied"
+        default: return "unknown"
+        }
     }
-  }
-  
-  func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
-    locationStatus = status
-    print("locationManager didChangeAuthorization", statusString)
-  }
-  
-  func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-    guard let location = locations.last else { return }
-    lastLocation = location
-    // let delta = 0.005
-    if !regionInited {
-      regionInited = true
-      centerUserLocation()
+
+    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+        locationStatus = status
+        print("locationManager didChangeAuthorization", statusString)
     }
-    print("locationManager didUpdateLocations", location)
-  }
-  
-  func centerUserLocation() {
-    let lat = lastLocation?.coordinate.latitude ?? 0
-    let long = lastLocation?.coordinate.longitude ?? 0
-    let loc = CLLocationCoordinate2D(latitude: lat, longitude: long)
-    region = MKCoordinateRegion(center: loc, span: MKCoordinateSpan(latitudeDelta: delta, longitudeDelta: delta))
-  }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard let location = locations.last else { return }
+        lastLocation = location
+        print("locationManager didUpdateLocations", location)
+    }
 }
-
 //  Created by uurdmandakh munkhbayar on 2026.11.30.
 // MARK: - PhotoLocation
 
@@ -109,6 +74,7 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
 func locationFromPhoto(data: Data) -> Location? {
     guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil } // open the bytes as an image file
     guard let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [String: Any] else { return nil } // all metadata
+    print("photo has GPS:", properties[kCGImagePropertyGPSDictionary as String] != nil)
     guard let gps = properties[kCGImagePropertyGPSDictionary as String] as? [String: Any] else { return nil } // the gps part
 
     guard var latitude = gps[kCGImagePropertyGPSLatitude as String] as? Double,
