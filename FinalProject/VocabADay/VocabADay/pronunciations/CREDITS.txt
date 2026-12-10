@@ -1,0 +1,569 @@
+Pronunciation recordings from Wikimedia Commons (Wiktionary and Lingua Libre).
+Each recording keeps its own Creative Commons license, listed below.
+Author names may contain HTML from Commons.
+
+word-1.mp3  crepuscular
+    file:    File:En-us-crepuscular.ogg
+    license: CC BY-SA 3.0
+    author:  
+    source:  https://commons.wikimedia.org/wiki/File:En-us-crepuscular.ogg
+
+word-2.mp3  gloaming
+    file:    File:En-us-gloaming.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-gloaming.ogg
+
+word-3.mp3  chiaroscuro
+    file:    File:En-ca-chiaroscuro.ogg
+    license: CC0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Internoob" title="User:Internoob">Internoob</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-ca-chiaroscuro.ogg
+
+word-4.mp3  luminous
+    file:    File:LL-Q1860 (eng)-Vealhurl-luminous.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-luminous.wav
+
+word-5.mp3  diffuse
+    file:    File:LL-Q1860 (eng)-Jjamesryan-diffuse.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q746336" class="extiw" title="lingualibre:Q746336">Jjamesryan</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Jjamesryan" title="User:Jjamesryan">Jjamesryan</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Jjamesryan-diffuse.wav
+
+word-6.mp3  penumbra
+    file:    File:LL-Q1860 (eng)-Vealhurl-penumbra.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-penumbra.wav
+
+word-7.mp3  iridescent
+    file:    File:LL-Q1860 (eng)-Usmaan (Middle river exports)-iridescent.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q810593" class="extiw" title="lingualibre:Q810593">Usmaan</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Middle_river_exports" class="mw-redirect" title="User:Middle river exports">Middle river exports</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Usmaan_(Middle_river_exports)-iridescent.wav
+
+word-8.mp3  gossamer
+    file:    File:En-au-gossamer.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Commander_Keane" title="User:Commander Keane">Commander Keane</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-au-gossamer.ogg
+
+word-9.mp3  murky
+    file:    File:En-us-murky.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-murky.ogg
+
+word-10.mp3  sepulchral
+    file:    File:LL-Q1860 (eng)-VGPaleontologist-sepulchral.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q1533272" class="extiw" title="lingualibre:Q1533272">VGPaleontologist</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/w/index.php?title=User:VGPaleontologist&amp;action=edit&amp;redlink=1" class="new" title="User:VGPaleontologist (page does not exist)">VGPaleontologist</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-VGPaleontologist-sepulchral.wav
+
+word-11.mp3  halation
+    file:    File:LL-Q1860 (eng)-Vealhurl-halation.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-halation.wav
+
+word-12.mp3  petrichor
+    file:    File:En-ca-petrichor.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/w/index.php?title=User:MonThrasher&amp;action=edit&amp;redlink=1" class="new" title="User:MonThrasher (page does not exist)">MonThrasher</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-ca-petrichor.ogg
+
+word-13.mp3  wistful
+    file:    File:LL-Q1860 (eng)-Vealhurl-wistful.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-wistful.wav
+
+word-14.mp3  melancholy
+    file:    File:En-us-melancholy.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-melancholy.ogg
+
+word-15.mp3  serene
+    file:    File:En-us-serene.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-serene.ogg
+
+word-16.mp3  desolate
+    file:    File:En-us-desolate.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Neskaya" title="User:Neskaya">Neskaya</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-desolate.ogg
+
+word-17.mp3  ebullient
+    file:    File:LL-Q1860 (eng)-Vealhurl-ebullient.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-ebullient.wav
+
+word-18.mp3  halcyon
+    file:    File:En-us-halcyon.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-halcyon.ogg
+
+word-19.mp3  liminal
+    file:    File:LL-Q1860 (eng)-Vealhurl-liminal.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-liminal.wav
+
+word-20.mp3  ephemeral
+    file:    File:En-us-ephemeral.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:EncycloPetey" title="User:EncycloPetey">EncycloPetey</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-ephemeral.ogg
+
+word-21.mp3  forlorn
+    file:    File:En-us-forlorn.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Neskaya" title="User:Neskaya">Neskaya</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-forlorn.ogg
+
+word-22.mp3  convivial
+    file:    File:En-us-convivial.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Paul2520" title="User:Paul2520">Paul2520</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-convivial.ogg
+
+word-23.mp3  hygge
+    file:    File:LL-Q1860 (eng)-Vealhurl-hygge.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-hygge.wav
+
+word-25.mp3  plumage
+    file:    File:LL-Q1860 (eng)-Naomi Persephone Amethyst (NaomiAmethyst)-plumage.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q1492185" class="extiw" title="lingualibre:Q1492185">Naomi Persephone Amethyst</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:NaomiAmethyst" title="User:NaomiAmethyst">NaomiAmethyst</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-plumage.wav
+
+word-27.mp3  corvid
+    file:    File:LL-Q1860 (eng)-Vealhurl-corvid.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-corvid.wav
+
+word-28.mp3  feral
+    file:    File:LL-Q1860 (eng)-StuckInLagToad-feral.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q819849" class="extiw" title="lingualibre:Q819849">StuckInLagToad</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:StuckInLagToad" title="User:StuckInLagToad">StuckInLagToad</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-StuckInLagToad-feral.wav
+
+word-29.mp3  scurry
+    file:    File:En-us-scurry.ogg
+    license: CC0
+    author:  <a href="//commons.wikimedia.org/wiki/User:FreeMediaKid!" class="mw-redirect" title="User:FreeMediaKid!">FreeMediaKid!</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-scurry.ogg
+
+word-30.mp3  preen
+    file:    File:LL-Q1860 (eng)-Vealhurl-preen.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-preen.wav
+
+word-31.mp3  avian
+    file:    File:LL-Q1860 (eng)-Theboykisser-avian.wav
+    license: CC BY 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q1620660" class="extiw" title="lingualibre:Q1620660">Theboykisser</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Theboykisser" title="User:Theboykisser">Theboykisser</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Theboykisser-avian.wav
+
+word-32.mp3  arachnid
+    file:    File:En-us-arachnid.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/w/index.php?title=User:Gbeebani&amp;action=edit&amp;redlink=1" class="new" title="User:Gbeebani (page does not exist)">Gbeebani</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-arachnid.ogg
+
+word-33.mp3  brindle
+    file:    File:En-us-brindle.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Sylvanmoon" title="User:Sylvanmoon">Sylvanmoon</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-brindle.ogg
+
+word-34.mp3  loaf
+    file:    File:LL-Q1860 (eng)-Arlo Barnes-loaf.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q532035" class="extiw" title="lingualibre:Q532035">Arlo Barnes</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Arlo_Barnes" title="User:Arlo Barnes">Arlo Barnes</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-loaf.wav
+
+word-35.mp3  façade
+    file:    File:En-us-facade.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Master_Conjurer" title="User:Master Conjurer">Master Conjurer</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-facade.ogg
+
+word-36.mp3  bollard
+    file:    File:LL-Q1860 (eng)-Vealhurl-bollard.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-bollard.wav
+
+word-37.mp3  cornice
+    file:    File:LL-Q1860 (eng)-Status 401-Cornice.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q1589745" class="extiw" title="lingualibre:Q1589745">Status 401</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Status_401" title="User:Status 401">Status 401</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Status_401-Cornice.wav
+
+word-38.mp3  palimpsest
+    file:    File:En-us-palimpsest.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:EncycloPetey" title="User:EncycloPetey">EncycloPetey</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-palimpsest.ogg
+
+word-39.mp3  patina
+    file:    File:LL-Q1860 (eng)-Vealhurl-patina.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-patina.wav
+
+word-40.mp3  thoroughfare
+    file:    File:En-au-thoroughfare.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Commander_Keane" title="User:Commander Keane">Commander Keane</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-au-thoroughfare.ogg
+
+word-41.mp3  arcade
+    file:    File:LL-Q1860 (eng)-Arlo Barnes-arcade.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q532035" class="extiw" title="lingualibre:Q532035">Arlo Barnes</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Arlo_Barnes" title="User:Arlo Barnes">Arlo Barnes</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-arcade.wav
+
+word-42.mp3  verdigris
+    file:    File:LL-Q1860 (eng)-Vealhurl-verdigris.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-verdigris.wav
+
+word-43.mp3  flâneur
+    file:    File:LL-Q1860 (eng)-Vealhurl-flaneur.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-flaneur.wav
+
+word-44.mp3  lichen
+    file:    File:En-uk-lichen.ogg
+    license: Public domain
+    author:  
+    source:  https://commons.wikimedia.org/wiki/File:En-uk-lichen.ogg
+
+word-45.mp3  canopy
+    file:    File:En-us-canopy.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-canopy.ogg
+
+word-46.mp3  gnarled
+    file:    File:LL-Q1860 (eng)-Vealhurl-gnarled.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-gnarled.wav
+
+word-47.mp3  dappled
+    file:    File:LL-Q1860 (eng)-Vealhurl-dappled.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-dappled.wav
+
+word-48.mp3  verdant
+    file:    File:En-us-verdant.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Sylvanmoon" title="User:Sylvanmoon">Sylvanmoon</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-verdant.ogg
+
+word-49.mp3  rivulet
+    file:    File:LL-Q1860 (eng)-Vealhurl-rivulet.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-rivulet.wav
+
+word-50.mp3  detritus
+    file:    File:En-us-detritus.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-detritus.ogg
+
+word-51.mp3  burgeon
+    file:    File:En-us-burgeon.ogg
+    license: CC BY 2.5
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-burgeon.ogg
+
+word-52.mp3  sere
+    file:    File:LL-Q1860 (eng)-I learned some phrases-sere.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q172230" class="extiw" title="lingualibre:Q172230">I learned some phrases</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/w/index.php?title=User:I_learned_some_phrases&amp;action=edit&amp;redlink=1" class="new" title="User:I learned some phrases (page does not exist)">I learned some phrases</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-I_learned_some_phrases-sere.wav
+
+word-53.mp3  frond
+    file:    File:LL-Q1860 (eng)-Vealhurl-frond.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-frond.wav
+
+word-54.mp3  vermilion
+    file:    File:LL-Q1860 (eng)-Vealhurl-vermilion.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-vermilion.wav
+
+word-55.mp3  cerulean
+    file:    File:En-us-cerulean.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:EncycloPetey" title="User:EncycloPetey">EncycloPetey</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-cerulean.ogg
+
+word-56.mp3  ochre
+    file:    File:En-us-ochre.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:EncycloPetey" title="User:EncycloPetey">EncycloPetey</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-ochre.ogg
+
+word-57.mp3  chartreuse
+    file:    File:En-us-chartreuse.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-chartreuse.ogg
+
+word-58.mp3  mauve
+    file:    File:En-us-mauve.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-mauve.ogg
+
+word-59.mp3  taupe
+    file:    File:En-us-taupe.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-taupe.ogg
+
+word-60.mp3  sepia
+    file:    File:LL-Q1860 (eng)-Rachlel-sepia.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q1276756" class="extiw" title="lingualibre:Q1276756">Rachlel</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Rachlel" title="User:Rachlel">Rachlel</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Rachlel-sepia.wav
+
+word-61.mp3  indigo
+    file:    File:LL-Q1860 (eng)-Back ache-INDIGO.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q113883" class="extiw" title="lingualibre:Q113883">Back ache</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Back_ache" title="User:Back ache">Back ache</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-INDIGO.wav
+
+word-62.mp3  cobalt
+    file:    File:En-us-cobalt.ogg
+    license: Public domain
+    author:  <a href="//commons.wikimedia.org/wiki/User:Muke" title="User:Muke">Muke Tever</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-cobalt.ogg
+
+word-63.mp3  celadon
+    file:    File:LL-Q1860 (eng)-Knabrupt-celadon.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q1592761" class="extiw" title="lingualibre:Q1592761">Knabrupt</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/w/index.php?title=User:Knabrupt&amp;action=edit&amp;redlink=1" class="new" title="User:Knabrupt (page does not exist)">Knabrupt</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Knabrupt-celadon.wav
+
+word-64.mp3  ultramarine
+    file:    File:LL-Q1860 (eng)-I learned some phrases-ultramarine.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q172230" class="extiw" title="lingualibre:Q172230">I learned some phrases</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/w/index.php?title=User:I_learned_some_phrases&amp;action=edit&amp;redlink=1" class="new" title="User:I learned some phrases (page does not exist)">I learned some phrases</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-I_learned_some_phrases-ultramarine.wav
+
+word-65.mp3  russet
+    file:    File:LL-Q1860 (eng)-Vealhurl-russet.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-russet.wav
+
+word-66.mp3  crimson
+    file:    File:LL-Q1860 (eng)-Samuel Muldoon (Muldoonsamuel55)-Crimson.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q1353723" class="extiw" title="lingualibre:Q1353723">Samuel Muldoon</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Muldoonsamuel55" title="User:Muldoonsamuel55">Muldoonsamuel55</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Samuel_Muldoon_(Muldoonsamuel55)-Crimson.wav
+
+word-67.mp3  magenta
+    file:    File:LL-Q1860 (eng)-Samuel Muldoon (Muldoonsamuel55)-magenta.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q1353723" class="extiw" title="lingualibre:Q1353723">Samuel Muldoon</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Muldoonsamuel55" title="User:Muldoonsamuel55">Muldoonsamuel55</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Samuel_Muldoon_(Muldoonsamuel55)-magenta.wav
+
+word-68.mp3  puce
+    file:    File:LL-Q1860 (eng)-Vealhurl-puce.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-puce.wav
+
+word-70.mp3  lambent
+    file:    File:En-us-lambent.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:EncycloPetey" title="User:EncycloPetey">EncycloPetey</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-lambent.ogg
+
+word-71.mp3  scintillate
+    file:    File:En-au-scintillate.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Commander_Keane" title="User:Commander Keane">Commander Keane</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-au-scintillate.ogg
+
+word-72.mp3  incandescent
+    file:    File:En-au-incandescent.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Commander_Keane" title="User:Commander Keane">Commander Keane</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-au-incandescent.ogg
+
+word-73.mp3  nostalgia
+    file:    File:LL-Q1860 (eng)-Naomi Persephone Amethyst (NaomiAmethyst)-nostalgia.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q1492185" class="extiw" title="lingualibre:Q1492185">Naomi Persephone Amethyst</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:NaomiAmethyst" title="User:NaomiAmethyst">NaomiAmethyst</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-nostalgia.wav
+
+word-74.mp3  reverie
+    file:    File:En-us-reverie.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-reverie.ogg
+
+word-76.mp3  wanderlust
+    file:    File:LL-Q1860 (eng)-Vealhurl-wanderlust.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-wanderlust.wav
+
+word-77.mp3  skulk
+    file:    File:LL-Q1860 (eng)-Vealhurl-skulk.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-skulk.wav
+
+word-78.mp3  perch
+    file:    File:En-us-perch.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-perch.ogg
+
+word-79.mp3  waddle
+    file:    File:En-us-waddle.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:EncycloPetey" title="User:EncycloPetey">EncycloPetey</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-waddle.ogg
+
+word-80.mp3  nocturnal
+    file:    File:En-us-nocturnal.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Sylvanmoon" title="User:Sylvanmoon">Sylvanmoon</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-nocturnal.ogg
+
+word-81.mp3  gargoyle
+    file:    File:En-us-gargoyle.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Sylvanmoon" title="User:Sylvanmoon">Sylvanmoon</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-gargoyle.ogg
+
+word-82.mp3  alcove
+    file:    File:LL-Q1860 (eng)-Vealhurl-alcove.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-alcove.wav
+
+word-83.mp3  cul-de-sac
+    file:    File:En-us-cul-de-sac.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-cul-de-sac.ogg
+
+word-84.mp3  parapet
+    file:    File:LL-Q1860 (eng)-Vealhurl-parapet.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-parapet.wav
+
+word-85.mp3  zephyr
+    file:    File:En-us-zephyr.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Sylvanmoon" title="User:Sylvanmoon">Sylvanmoon</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-zephyr.ogg
+
+word-86.mp3  tendril
+    file:    File:LL-Q1860 (eng)-Vealhurl-tendril.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-tendril.wav
+
+word-87.mp3  sylvan
+    file:    File:En-us-sylvan.ogg
+    license: CC BY-SA 4.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Sylvanmoon" title="User:Sylvanmoon">Sylvanmoon</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-sylvan.ogg
+
+word-88.mp3  bramble
+    file:    File:En-us-bramble.ogg
+    license: CC BY-SA 3.0
+    author:  <a href="//commons.wikimedia.org/wiki/User:Dvortygirl" title="User:Dvortygirl">Dvortygirl</a>
+    source:  https://commons.wikimedia.org/wiki/File:En-us-bramble.ogg
+
+word-89.mp3  saffron
+    file:    File:LL-Q1860 (eng)-Vealhurl-saffron.wav
+    license: CC BY-SA 4.0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q206227" class="extiw" title="lingualibre:Q206227">Vealhurl</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Vealhurl" title="User:Vealhurl">Vealhurl</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-saffron.wav
+
+word-90.mp3  teal
+    file:    File:LL-Q1860 (eng)-Arlo Barnes-teal.wav
+    license: CC0
+    author:  <ul><li>Speaker: <a href="//lingualibre.org/wiki/Q532035" class="extiw" title="lingualibre:Q532035">Arlo Barnes</a></li>
+<li>Recorder: <a href="//commons.wikimedia.org/wiki/User:Arlo_Barnes" title="User:Arlo Barnes">Arlo Barnes</a></li></ul>
+    source:  https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-teal.wav
+
+No human recording (the app uses Apple's voice instead):
+    sonder
+    murmuration
+    viridian
+    saudade

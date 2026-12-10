@@ -27,6 +27,7 @@ struct DayView: View {
     @State private var cameraPhoto: NewPhoto? // photo from the camera, waiting for the camera to close
     @State private var newPhoto: NewPhoto? // not nil = the drawing editor is open for this photo
     @State private var note = "" // what's in the note box
+    @State private var player: AVAudioPlayer? // for the human recording. Kept here, or it stops right away
     @FocusState private var noteFocused: Bool // true while the keyboard is up for the note
     @StateObject var locationManager = LocationManager() // from 09-Location. Starts the gps when this screen opens
     var dayEntry: DayEntry? { document.model.findEntry(date: date) } // this day's saved entry, nil = nothing yet
@@ -233,7 +234,7 @@ struct WordHeader: View {
                     .font(.largeTitle)
                     .bold()
                 Button {
-                    say(word.word)
+                    say(word)
                 } label: {
                     Image(systemName: "speaker.wave.2.fill") // hear
                         .font(.title2)
@@ -259,17 +260,19 @@ struct WordHeader: View {
     }
     // text-to-speech: Apple's built-in voice says the word
     // https://developer.apple.com/documentation/avfaudio/avspeechsynthesizer
-    func say(_ text: String) {
+    func say(_ word: Word) {
         useSpeaker()
-        let utterance = AVSpeechUtterance(string: text) // what to say
-        // all American English voices installed on this phone
-        let voices = AVSpeechSynthesisVoice.speechVoices().filter { voice in voice.language == "en-US" }
-        // best one available: premium, then enhanced, then the basic default
-        utterance.voice = voices.first { voice in voice.quality == .premium }
-            ?? voices.first { voice in voice.quality == .enhanced }
-            ?? AVSpeechSynthesisVoice(language: "en-US")
-//        utterance.voice = AVSpeechSynthesisVoice(language: "en-US") // American English voice
-        utterance.rate = 0.4 // 0 = slowest, 0.5 = normal, 1 = fastest. A bit slower so you hear each sound
+        // word-18.mp3 for id 18. nil if that file isn't in the app
+        if let url = Bundle.main.url(forResource: "word-\(word.id)", withExtension: "mp3"),
+           let recording = try? AVAudioPlayer(contentsOf: url) {
+            player = recording
+            player?.play()
+            return // done, skip Apple's voice
+        }
+        // If there is no recording, use Apple's voice
+        let utterance = AVSpeechUtterance(string: word.word) // what to say
+        utterance.voice = AVSpeechSynthesisVoice(language: "en-US") // American English voice
+        utterance.rate = 0.45 // 0.5 = normal speed
         synthesizer.speak(utterance)
     }
 }
