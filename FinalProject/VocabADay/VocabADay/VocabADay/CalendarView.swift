@@ -80,6 +80,12 @@ struct CalendarView: View {
             DayMap(photos: entry?.photos ?? [])
             }
             .padding()
+            // the day's note, read-only. Hidden if there's no note
+            if let entry, !entry.note.isEmpty {
+                Text(entry.note)
+                    .frame(maxWidth: .infinity, alignment: .leading) // left-aligned, full width
+                    .padding()
+            }
         }
         .navigationTitle("Calendar")
     }
