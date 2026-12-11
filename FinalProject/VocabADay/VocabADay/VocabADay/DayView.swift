@@ -69,6 +69,7 @@ struct DayView: View {
                     .textFieldStyle(.roundedBorder)
                     .focused($noteFocused) // lets the Done button close the keyboard
                     .onChange(of: note) { document.saveNote(note, date: date) } // save on every letter
+                DinoView() // my week 2 Dino Game, at the end of the page
             }
             .padding() // padding for the VStack inside the scroll view
         }
@@ -422,6 +423,148 @@ struct VoiceRow: View {
         } catch {
             print("play error", error)
         }
+    }
+}
+
+// MARK: - Dino
+
+// my week 2 Dino Game (DinoGame playground page), now a view instead of printing
+// the dino hops every second, cactuses and birds come in from the right and pass by
+// timer is same as my Simon Says (Timer.publish + .onReceive)
+struct DinoView: View {
+    @State private var frame = 0 // counts up every second (k in the playground)
+    @State private var obstacles = [2, 6] // the 2 shapes next to the dino (indexes in allShapes)
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect() // ticks every 1 second
+
+    let width = 56 // dino 18 + widest obstacle 19 + 19 = 56 characters
+
+    let dino1 = [
+        "           ____   ",
+        "          | @  ]  ",
+        "     ,   ;| ,==   ",
+        "     \\- '   camera",
+        "      /,^ \\       ",
+        "     ^^    ^^     ",
+        "                  "
+    ]
+
+    let dino2 = [
+        "                  ",
+        "           ____   ",
+        "          | @  ]  ",
+        "     ,   ;| ,==   ",
+        "     \\- '  camera ",
+        "      \\ ,^,/      ",
+        "       ^^^^       "
+    ]
+
+    let cactus1 = [
+        "                  ",
+        "                  ",
+        "                  ",
+        "          _       ",
+        "      _ \\| |      ",
+        "    \\| | | |      ",
+        "     | | | |/     "
+    ]
+
+    let cactus2 = [
+        "                  ",
+        "                  ",
+        "                  ",
+        "     _  _         ",
+        "    \\ \\| |        ",
+        "      -| | _      ",
+        "       | |//      "
+    ]
+
+    let cactus3 = [
+        "                   ",
+        "                   ",
+        "                   ",
+        "        _  _       ",
+        "       | |/ /      ",
+        "     \\ | | /       ",
+        "      -| |         "
+    ]
+
+    let bird1 = [
+        "                   ",
+        "                   ",
+        "          /        ",
+        "        <<  -<     ",
+        "          \\        ",
+        "                   ",
+        "                   "
+    ]
+
+    let bird2 = [
+        "                   ",
+        "          /        ",
+        "        <<  -<     ",
+        "          \\        ",
+        "                   ",
+        "                   ",
+        "                   "
+    ]
+
+    let bird3 = [
+        "          /        ",
+        "        <<  -<     ",
+        "          \\        ",
+        "                   ",
+        "                   ",
+        "                   ",
+        "                   "
+    ]
+
+    let stars = [
+        "          +              ,                          .                                                          ,          ",
+        "                                     .                             *              x             .      ^ -             *  ",
+        "      ,                                     +                                                          \\  \\               ",
+        "                       *                                ,                                     *         |  |     +        ",
+        "               .                        .                                    ,        .                /  /               ",
+        "                                                                                                      '-             .    "
+    ]
+
+    var allShapes: [[String]] { [dino1, dino2, cactus1, cactus2, cactus3, bird1, bird2, bird3] } // 0, 1 = dino. 2...7 = obstacles
+
+    // one frame of the animation, as one block of text
+    var picture: String {
+        let dino = frame % 2 == 0 ? 0 : 1 // even frames dino1, odd frames dino2 = hopping (same as k % 2 in the playground)
+        let order = [dino] + obstacles
+        var rows: [String] = []
+        for i in 0...6 { // 7 lines tall
+            var row = ""
+            for n in order {
+                row += allShapes[n][i] // line i of every shape, side by side (the printer idea)
+            }
+            rows.append(row.padding(toLength: width, withPad: " ", startingAt: 0)) // every row exactly 56 wide
+        }
+        let sky = stars.map { line in String(line.prefix(width)) } // the stars, cut to fit the phone
+        let ground = String(repeating: "_", count: width)
+        return (sky + rows + [ground]).joined(separator: "\n") // \n = new line
+    }
+
+    var body: some View {
+        Text(picture)
+            .font(.system(size: 10, design: .monospaced)) // monospaced = every character the same width, so the art lines up
+            .multilineTextAlignment(.leading) // not centered, centering would move each line differently and break the art
+            .lineLimit(14) // 6 star lines + 7 picture lines + 1 ground
+            .minimumScaleFactor(0.5) // on a small phone, shrink instead of wrapping lines
+            .foregroundStyle(.gray)
+            .accessibilityHidden(true) // VoiceOver would read out every slash and space
+            .padding(.top, 30) // some space above it, at the end of the page
+            .onReceive(timer) { _ in
+                nextFrame()
+            }
+    }
+
+    // every second, the dino hops, the obstacles move one step toward it
+    // same as newOrder in the playground: drop the one next to the dino, add a random one at the end
+    func nextFrame() {
+        frame += 1
+        obstacles = [obstacles[1], Int.random(in: 2...7)] // the first obstacle passes the dino, a new one comes in from the right
     }
 }
 

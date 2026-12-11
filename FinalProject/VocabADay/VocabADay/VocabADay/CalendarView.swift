@@ -106,6 +106,7 @@ struct CalendarView: View {
                     Text(entry.note)
                         .frame(maxWidth: .infinity, alignment: .leading) // left-aligned, full width
                 }
+                DinoView() // my week 2 Dino Game, at the end of the page
             }
             .padding()
         }
