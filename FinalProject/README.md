@@ -129,13 +129,11 @@ Xcode shows a few **yellow deprecation warnings**: `Map(coordinateRegion:)`, `Ma
 - **Each file needs its own imports.** `ObservableObject` needs `import Combine` in every file that uses it.
 - **Class samples age.** The 09-Location code is from 2022 and shows deprecation warnings since iOS 17. It still works, but newer APIs exist.
 - **Real-world data is messy.** Some photos have no GPS, city GPS is only accurate to about 5–20 m, a dictionary site's audio links were broken (404), and Wikimedia rate-limited my script (429).
-- **Where a file lives matters.** My mp3s were one folder above the app folder, so they never made it into the app.
 - **Small shared views keep screens in sync.** `WordHeader`, `PhotoSwiper` and `VoiceRow` are used on both the calendar and the day view, so a change shows up on both.
 
 ## Next steps
 
 - Save small **thumbnails**, so the calendar, map and test don't load full-size photos
-- Switch to the **newer MapKit API** to remove the deprecation warnings
 - A **notification** when you walk past a place where you took a photo
 - A **Home Screen widget** that shows today's word
 - **Check pronunciation** with speech recognition (`SFSpeechRecognizer`, the part of 10-SpeakUp I skipped)
