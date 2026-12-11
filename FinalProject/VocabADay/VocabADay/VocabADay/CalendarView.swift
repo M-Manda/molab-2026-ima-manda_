@@ -118,6 +118,11 @@ struct CalendarView: View {
                     Image(systemName: "map") // SF Symbol, map icon
                 }
             }
+            ToolbarItem(placement: .topBarLeading) { // top left
+                NavigationLink("Test") {
+                    VocabTestView()
+                }
+            }
         }
     }
 
