@@ -100,3 +100,26 @@ func timeFromPhoto(data: Data) -> Date? {
     formatter.dateFormat = "yyyy:MM:dd HH:mm:ss" // EXIF uses colons in the date too, not dashes
     return formatter.date(from: text)
 }
+
+// MARK: - 10 m rule
+
+// extension = adds a function to VocabDocument from this file, like extension VocabModel in Model.swift
+extension VocabDocument {
+    // the most recent day I took a photo within 10 m of this location
+    // nil = a new place, or the photo has no location (always allowed)
+    func earlierVisit(near location: Location?) -> Date? {
+        guard let location else { return nil } // no location: allowed
+        let here = CLLocation(latitude: location.latitude, longitude: location.longitude)
+        var lastVisit: Date? = nil
+        for entry in model.items {
+            for photo in entry.photos {
+                guard let old = photo.location else { continue } // that photo has no location: skip it
+                let there = CLLocation(latitude: old.latitude, longitude: old.longitude)
+                if here.distance(from: there) <= 10 { // distance(from:) = meters between two points on Earth
+                    lastVisit = max(lastVisit ?? entry.date, entry.date) // keep the most recent visit
+                }
+            }
+        }
+        return lastVisit
+    }
+}

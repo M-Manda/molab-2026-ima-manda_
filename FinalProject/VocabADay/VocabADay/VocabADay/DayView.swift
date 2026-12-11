@@ -27,7 +27,9 @@ struct DayView: View {
     @State private var cameraPhoto: NewPhoto? // photo from the camera, waiting for the camera to close
     @State private var newPhoto: NewPhoto? // not nil = the drawing editor is open for this photo
     @State private var note = "" // what's in the note box
-    @State private var player: AVAudioPlayer? // for the human recording. Kept here, or it stops right away
+    @State private var tooClosePhoto: NewPhoto? // waiting for "Upload anyway" or "Try somewhere new"
+    @State private var lastVisit: Date?         // when I was here before
+    @State private var showTooClose = false     // shows the popup
     @FocusState private var noteFocused: Bool // true while the keyboard is up for the note
     @StateObject var locationManager = LocationManager() // from 09-Location. Starts the gps when this screen opens
     var dayEntry: DayEntry? { document.model.findEntry(date: date) } // this day's saved entry, nil = nothing yet
@@ -104,7 +106,7 @@ struct DayView: View {
         // onDismiss runs after the camera has fully closed. Two full screens can't open at the same time,
         // so the editor waits until now
         .fullScreenCover(isPresented: $showCamera, onDismiss: {
-            newPhoto = cameraPhoto
+            if let cameraPhoto { offerPhoto(cameraPhoto) } // check the camera photo too
             cameraPhoto = nil
         }) {
             CameraPicker { image in
@@ -118,6 +120,18 @@ struct DayView: View {
                 document.addPhoto(image: finished, date: date, time: photo.time, location: photo.location)
             })
         }
+        // https://developer.apple.com/documentation/swiftui/view/alert(_:ispresented:actions:message:)
+        .alert("Ah, visiting your favorite place again.", isPresented: $showTooClose) {
+            Button("Upload anyway") {
+                newPhoto = tooClosePhoto // opens the editor, like any other photo
+                tooClosePhoto = nil
+            }
+            Button("Try somewhere new", role: .cancel) { // .cancel = the safe choice, shown bold
+                tooClosePhoto = nil // photo thrown away
+            }
+        } message: {
+            Text("You were here \(visitText). Why not try somewhere new?")
+        }
     }
 
     // library photo -> editor
@@ -125,9 +139,9 @@ struct DayView: View {
         Task { // loading from the photo library can take time
             guard let data = try? await selectedItem?.loadTransferable(type: Data.self), // the photo's bytes
                   let image = UIImage(data: data) else { return }
-            newPhoto = NewPhoto(image: image,
+            offerPhoto(NewPhoto(image: image,
                                 time: timeFromPhoto(data: data), // original time stored in the photo
-                                location: locationFromPhoto(data: data)) // gps stored in the photo
+                                location: locationFromPhoto(data: data))) // gps stored in the photo
             selectedItem = nil // so picking the same photo again still counts as a change
         }
     }
@@ -139,6 +153,23 @@ struct DayView: View {
             location = Location(id: UUID(), latitude: last.coordinate.latitude, longitude: last.coordinate.longitude)
         }
         cameraPhoto = NewPhoto(image: image, time: Date(), location: location) // Date() = right now, when the shutter was pressed
+    }
+    // every new photo comes through here before the editor
+    func offerPhoto(_ photo: NewPhoto) {
+        if let visit = document.earlierVisit(near: photo.location) { // been within 10 m before
+            lastVisit = visit
+            tooClosePhoto = photo
+            showTooClose = true // ask first
+        } else {
+            newPhoto = photo // new place (or no location): straight to the editor
+        }
+    }
+
+    // "earlier today" or "on Dec 3"
+    var visitText: String {
+        guard let lastVisit else { return "before" }
+        if Calendar.current.isDateInToday(lastVisit) { return "earlier today" }
+        return "on " + lastVisit.formatted(.dateTime.month(.abbreviated).day())
     }
 }
 
@@ -226,6 +257,7 @@ func useSpeaker() {
 struct WordHeader: View {
     let word: Word
     @State private var synthesizer = AVSpeechSynthesizer() // kept in @State, or it gets thrown away mid-word and goes silent
+    @State private var player: AVAudioPlayer? // for the human recording. Kept here, or it stops right away
 
     var body: some View {
         VStack(spacing: 12) {
@@ -247,14 +279,23 @@ struct WordHeader: View {
 
             // DisclosureGroup = tap to open, close. Keeps the long story hidden until you want it
             // https://developer.apple.com/documentation/swiftui/disclosuregroup
-            DisclosureGroup("Where it comes from") {
-                VStack(alignment: .leading) {
+            // DisclosureGroup = tap to open, close. Keeps the extra information hidden until you want it
+            // https://developer.apple.com/documentation/swiftui/disclosuregroup
+            DisclosureGroup("More information") {
+                VStack(alignment: .leading, spacing: 8) {
+                    // example sentence first, seeing the word used is the quickest way to get it
+                    Text("Example").font(.caption).bold().foregroundStyle(.gray)
+                    Text(word.example).italic()
+
+                    // where the word comes from
+                    Text("Origin").font(.caption).bold().foregroundStyle(.gray)
                     Text("\(word.origin.language), \(word.origin.country)").bold()
                     Text(word.origin.story)
                     if let note = word.origin.note { // only shows for the 2 words that have one
                         Text(note).font(.caption).foregroundStyle(.gray)
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading) // left-aligned, full width
             }
         }
     }

@@ -118,6 +118,7 @@ struct Word: Codable, Identifiable { // Identifiable because it already has an i
     var colorHex: String? // only the 18 color words have this, so optional. nil for the rest
     var pronunciation: Pronunciation
     var meaning: String
+    var example: String // one sentence that uses the word
     var origin: Origin
     var photoHint: String // idea for what to photograph today
 }
